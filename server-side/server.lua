@@ -4,7 +4,17 @@
 ---Usage: local server = require("server")
 ---@class server
 --- @field scoreboard scoreboard? Shared server scoreboard.
+--- @field luckPerms luckperms Optional LuckPerms integration.
+--- @field luckperms luckperms Alias for luckPerms.
 local server = {}
+
+---Absolute, normalized path to the world save folder shared by all dimensions.
+--- @return string? path
+function server.getWorldFolder() end
+
+---Original world root path as supplied by Minecraft.
+--- @return string
+function server.getRootLevelPath() end
 
 ---Returns the world (level) by dimension identifier.
 --- @param name? string Dimension identifier like "minecraft:overworld" (default "minecraft:overworld")
