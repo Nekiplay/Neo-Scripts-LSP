@@ -201,4 +201,21 @@ function world.raycastToBlocksFromIdentifier(configuration) end
 --- @overload fun(min: blockpos, max: blockpos): blockresults[]
 function world.getBlocksIsBox(box) end
 
+--- @alias RayPoint vector3d|{x: number, y: number, z: number}
+
+--- @class PointRaycastOptions
+--- @field points RayPoint[] Targets in test order.
+--- @field start? RayPoint Defaults to the player's eyes.
+--- @field range? number Maximum distance in blocks, clamped to 0 through 128. Defaults to 128.
+
+---Test block outlines and return the original one-based indices of unobstructed points in range.
+--- @param config PointRaycastOptions
+--- @return integer[]
+function world.raycastVisiblePoints(config) end
+
+---Stop at the first visible point in input order. Only block outlines obstruct rays.
+--- @param config PointRaycastOptions
+--- @return integer? index One-based index or nil if no point is visible.
+function world.raycastFirstVisiblePoint(config) end
+
 return world

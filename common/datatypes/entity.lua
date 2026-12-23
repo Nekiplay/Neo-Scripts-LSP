@@ -55,6 +55,13 @@
 --- @field distance_to_player number Distance to local player
 --- @field item item? Item for ItemFrames and ItemEntity
 --- @field health number? Entity health
+--- @field absorption number? Read-only absorption in health points for living entities.
+--- @field absorption_hearts number? Current yellow hearts, equal to absorption / 2.
+--- @field absorptionHearts number? Alias of absorption_hearts.
+--- @field saturation_hearts number? Estimated hearts from fast regeneration at rest with full food. Player only, read-only. Prefer server values.
+--- @field saturationHearts number? Alias of saturation_hearts.
+--- @field hunger integer? Player food level from 0 to 20. Lowering it also caps saturation.
+--- @field saturation number? Player saturation from 0 to hunger. Set hunger first. Use the server for authoritative values.
 --- @field max_health number? Entity maximum health
 --- @field skin string? Player skin texture
 --- @field gamemode string? Player gamemode like "survival" (Player entities only)
@@ -67,6 +74,7 @@
 --- @field feet item? Get an item in feet slot
 --- @field active_effects effect[]? Get entity potion effects
 --- @field inventory container? Player inventory (Player entities only)
+--- @field team team? Current scoreboard team, if any.
 --- @field scoreboard scoreboard? Player level scoreboard (Player entities only)
 --- @field is_invisible boolean Entity invisibility state (writable)
 --- @field invisible boolean Alias for is_invisible (writable)

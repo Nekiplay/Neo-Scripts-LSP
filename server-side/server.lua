@@ -3,6 +3,7 @@
 ---Server module. Provides access to the Minecraft server, its levels and online players.
 ---Usage: local server = require("server")
 ---@class server
+--- @field scoreboard scoreboard? Shared server scoreboard.
 local server = {}
 
 ---Returns the world (level) by dimension identifier.
@@ -141,5 +142,151 @@ function server.saveAll() end
 
 ---Stops the server (saves everything first).
 function server.stop() end
+
+---Open a private menu on the server thread. Handle clicks with registerSlotClick.
+--- @overload fun(player: entity|string, type: MenuType, title?: string, rows?: integer): LuaContainer?
+--- @param player entity|string Online player or name.
+--- @param options MenuOptions
+--- @return LuaContainer? menu Nil if the screen cannot open.
+function server.openContainer(player, options) end
+
+---Open a private menu on the server thread. Handle clicks with registerSlotClick.
+--- @overload fun(player: entity|string, type: MenuType, title?: string, rows?: integer): LuaContainer?
+--- @param player entity|string Online player or name.
+--- @param options MenuOptions
+--- @return LuaContainer? menu Nil if the screen cannot open.
+function server.openMenu(player, options) end
+
+---Return the active Lua menu, or nil for ordinary screens.
+--- @param player entity|string Online player or name.
+--- @return LuaContainer?
+function server.getOpenContainer(player) end
+
+---Open a temporary sign editor for one player. Match registerSignUpdate by prompt ID.
+--- @param player entity|string Online player or name.
+--- @param lines? string[] Up to four initial lines, indexed from 1.
+--- @param tag? any Passed back as event.tag.
+--- @return integer? id Nil if opening failed.
+function server.openSign(player, lines, tag) end
+
+---Open a temporary sign editor for one player. Match registerSignUpdate by prompt ID.
+--- @param player entity|string Online player or name.
+--- @param lines? string[] Up to four initial lines, indexed from 1.
+--- @param tag? any Passed back as event.tag.
+--- @return integer? id Nil if opening failed.
+function server.openSignEditor(player, lines, tag) end
+
+---Access the shared scoreboard on the server thread.
+--- @return scoreboard?
+function server.getScoreboard() end
+
+---Submit a command with the player's identity and permissions. Success means submitted.
+--- @param player entity|string Online player or name.
+--- @param command string Leading slash optional.
+--- @return boolean
+function server.executePlayerCommand(player, command) end
+
+---Submit a command with the player's identity and permissions. Success means submitted.
+--- @param player entity|string Online player or name.
+--- @param command string Leading slash optional.
+--- @return boolean
+function server.executeCommandAsPlayer(player, command) end
+
+--- @class ResourcePackOptions
+--- @field sha1? string Optional 40-digit hexadecimal SHA-1.
+--- @field prompt? string Message shown to the player.
+--- @field required? boolean Defaults to false.
+
+---Request a pack for one connection. Track the returned UUID with registerResourcePackStatus.
+--- @param player entity|string Online player or name.
+--- @param url string HTTP or HTTPS download URL.
+--- @param options? ResourcePackOptions|string Settings or SHA-1 string.
+--- @return string? id
+function server.sendResourcePack(player, url, options) end
+
+---Request a pack for one connection. Track the returned UUID with registerResourcePackStatus.
+--- @param player entity|string Online player or name.
+--- @param url string HTTP or HTTPS download URL.
+--- @param options? ResourcePackOptions|string Settings or SHA-1 string.
+--- @return string? id
+function server.pushResourcePack(player, url, options) end
+
+---Remove a pack from this connection, including packs sent by another script.
+--- @param player entity|string Online player or name.
+--- @param id string Pack UUID.
+--- @return boolean
+function server.removeResourcePack(player, id) end
+
+---Remove a pack from this connection, including packs sent by another script.
+--- @param player entity|string Online player or name.
+--- @param id string Pack UUID.
+--- @return boolean
+function server.popResourcePack(player, id) end
+
+---Disconnect an online player.
+--- @param target entity|string Player, name or UUID.
+--- @param reason? string
+--- @return boolean
+function server.kickPlayer(target, reason) end
+
+---Disconnect an online player.
+--- @param target entity|string Player, name or UUID.
+--- @param reason? string
+--- @return boolean
+function server.kick(target, reason) end
+
+---Grant operator privileges.
+--- @param target entity|string Player, name or UUID.
+--- @return boolean
+function server.opPlayer(target) end
+
+---Grant operator privileges.
+--- @param target entity|string Player, name or UUID.
+--- @return boolean
+function server.op(target) end
+
+---Revoke operator privileges.
+--- @param target entity|string Player, name or UUID.
+--- @return boolean
+function server.deopPlayer(target) end
+
+---Revoke operator privileges.
+--- @param target entity|string Player, name or UUID.
+--- @return boolean
+function server.deop(target) end
+
+---Ban a profile and disconnect it if online.
+--- @param target entity|string Player, name or UUID.
+--- @param reason? string
+--- @param seconds? integer Positive duration in seconds. Omit for a permanent ban.
+--- @return boolean
+function server.banPlayer(target, reason, seconds) end
+
+---Ban a profile and disconnect it if online.
+--- @param target entity|string Player, name or UUID.
+--- @param reason? string
+--- @param seconds? integer Positive duration in seconds. Omit for a permanent ban.
+--- @return boolean
+function server.ban(target, reason, seconds) end
+
+---Remove a profile ban.
+--- @param target entity|string Player, name or UUID.
+--- @return boolean
+function server.unbanPlayer(target) end
+
+---Remove a profile ban.
+--- @param target entity|string Player, name or UUID.
+--- @return boolean
+function server.unban(target) end
+
+---Check operator status.
+--- @param target entity|string Player, name or UUID.
+--- @return boolean
+function server.isOp(target) end
+
+---Check for an active profile ban.
+--- @param target entity|string Player, name or UUID.
+--- @return boolean
+function server.isBanned(target) end
 
 return server

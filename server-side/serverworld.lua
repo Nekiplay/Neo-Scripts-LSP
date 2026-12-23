@@ -250,4 +250,34 @@ function serverworld.playSound(pos, soundId, volume, pitch) end
 --- @field endZ number
 --- @field blocks string[] optional (default none)
 
+---Play a sound only for this player in this world. Position defaults to the listener. Call on the server thread.
+--- @overload fun(player: entity|string, pos: vector3d, sound: string, volume?: number, pitch?: number): boolean
+--- @overload fun(player: entity|string, x: number, y: number, z: number, sound: string, volume?: number, pitch?: number): boolean
+--- @param player entity|string Online player or name.
+--- @param sound string Namespaced sound ID.
+--- @param volume? number Percentage, defaults to 100.
+--- @param pitch? number Positive multiplier, defaults to 1.
+--- @return boolean
+function serverworld.playSoundFor(player, sound, volume, pitch) end
+
+---Play a sound only for this player in this world. Position defaults to the listener. Call on the server thread.
+--- @overload fun(player: entity|string, pos: vector3d, sound: string, volume?: number, pitch?: number): boolean
+--- @overload fun(player: entity|string, x: number, y: number, z: number, sound: string, volume?: number, pitch?: number): boolean
+--- @param player entity|string Online player or name.
+--- @param sound string Namespaced sound ID.
+--- @param volume? number Percentage, defaults to 100.
+--- @param pitch? number Positive multiplier, defaults to 1.
+--- @return boolean
+function serverworld.playSoundForPlayer(player, sound, volume, pitch) end
+
+---Play a sound only for this player in this world. Position defaults to the listener. Call on the server thread.
+--- @overload fun(player: entity|string, pos: vector3d, sound: string, volume?: number, pitch?: number): boolean
+--- @overload fun(player: entity|string, x: number, y: number, z: number, sound: string, volume?: number, pitch?: number): boolean
+--- @param player entity|string Online player or name.
+--- @param sound string Namespaced sound ID.
+--- @param volume? number Percentage, defaults to 100.
+--- @param pitch? number Positive multiplier, defaults to 1.
+--- @return boolean
+function serverworld.playPrivateSound(player, sound, volume, pitch) end
+
 return serverworld

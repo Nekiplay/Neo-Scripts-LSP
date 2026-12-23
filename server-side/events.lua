@@ -339,4 +339,304 @@ function unregisterPickItemFromBlockCallback(callback) end
 --- @return boolean
 function unregisterPickItemFromEntityCallback(callback) end
 
+--- @class ServerEntityMoveEvent
+--- @field entity entity
+--- @field world serverworld
+--- @field player? entity Present for player movement.
+--- @field from vector3d
+--- @field to vector3d
+
+---Check movement before applying it. Return false to cancel.
+--- @param callback fun(event: ServerEntityMoveEvent): boolean?
+--- @return boolean
+function registerEntityMove(callback) end
+
+---Remove a previously registered EntityMove handler.
+--- @param callback fun(event: ServerEntityMoveEvent): boolean?
+--- @return boolean
+function unregisterEntityMove(callback) end
+
+registerEntityMoveCallback = registerEntityMove
+unregisterEntityMoveCallback = unregisterEntityMove
+
+--- @class ServerEntityEquipmentUpdateEvent
+--- @field entity entity
+--- @field world serverworld
+--- @field slot string Equipment slot such as HEAD or MAINHAND.
+--- @field previous item
+--- @field item item
+
+---Observe a change to one equipment slot. Both stacks are copies.
+--- @param callback fun(event: ServerEntityEquipmentUpdateEvent)
+--- @return boolean
+function registerEntityEquipmentUpdate(callback) end
+
+---Remove a previously registered EntityEquipmentUpdate handler.
+--- @param callback fun(event: ServerEntityEquipmentUpdateEvent)
+--- @return boolean
+function unregisterEntityEquipmentUpdate(callback) end
+
+registerEntityEquipmentUpdateCallback = registerEntityEquipmentUpdate
+unregisterEntityEquipmentUpdateCallback = unregisterEntityEquipmentUpdate
+
+--- @class ServerEntityEffectUpdateEvent
+--- @field entity entity
+--- @field world serverworld
+--- @field action 'added'|'updated'|'removed'
+--- @field type string Effect ID.
+--- @field amplifier integer
+--- @field duration integer Remaining ticks at the last observation.
+
+---Observe effect changes. Normal countdown does not trigger an update.
+--- @param callback fun(event: ServerEntityEffectUpdateEvent)
+--- @return boolean
+function registerEntityEffectUpdate(callback) end
+
+---Remove a previously registered EntityEffectUpdate handler.
+--- @param callback fun(event: ServerEntityEffectUpdateEvent)
+--- @return boolean
+function unregisterEntityEffectUpdate(callback) end
+
+registerEntityEffectUpdateCallback = registerEntityEffectUpdate
+unregisterEntityEffectUpdateCallback = unregisterEntityEffectUpdate
+
+--- @class ServerSignUpdateEvent
+--- @field player entity
+--- @field world serverworld
+--- @field id integer Prompt ID returned by openSign.
+--- @field tag? any Value supplied to openSign.
+--- @field lines string[] All four submitted lines, indexed from 1 to 4.
+
+---Receive a sign submitted to this script. Read the first line with tonumber(event.lines[1]).
+--- @param callback fun(event: ServerSignUpdateEvent)
+--- @return boolean
+function registerSignUpdate(callback) end
+
+---Remove a previously registered SignUpdate handler.
+--- @param callback fun(event: ServerSignUpdateEvent)
+--- @return boolean
+function unregisterSignUpdate(callback) end
+
+registerSignUpdateCallback = registerSignUpdate
+unregisterSignUpdateCallback = unregisterSignUpdate
+registerSignSubmit = registerSignUpdate
+unregisterSignSubmit = unregisterSignUpdate
+
+--- @class ServerInventoryEvent
+--- @field player entity
+--- @field world serverworld
+--- @field containerId integer
+--- @field container? LuaContainer Compare this handle with the window you opened.
+--- @field action string
+
+--- @class ServerSlotClickEvent : ServerInventoryEvent
+--- @field slot integer Zero-based slot or -999 outside the window.
+--- @field button integer
+--- @field clickType integer
+--- @field item? item Stack in the clicked slot.
+--- @field carried? item Cursor stack.
+
+---Check a click before the move or drop stage. Return false to cancel.
+--- @param callback fun(event: ServerSlotClickEvent): boolean?
+--- @return boolean
+function registerSlotClick(callback) end
+
+---Remove a previously registered SlotClick handler.
+--- @param callback fun(event: ServerSlotClickEvent): boolean?
+--- @return boolean
+function unregisterSlotClick(callback) end
+
+registerSlotClickCallback = registerSlotClick
+unregisterSlotClickCallback = unregisterSlotClick
+
+--- @class ServerItemMoveEvent : ServerInventoryEvent
+--- @field fromSlot integer -1 for cursor, -2 for automatic selection.
+--- @field toSlot integer -1 for cursor, -2 for automatic selection.
+--- @field button integer
+--- @field item? item
+--- @field target? item
+
+---Check a requested transfer. Return false to cancel.
+--- @param callback fun(event: ServerItemMoveEvent): boolean?
+--- @return boolean
+function registerItemMove(callback) end
+
+---Remove a previously registered ItemMove handler.
+--- @param callback fun(event: ServerItemMoveEvent): boolean?
+--- @return boolean
+function unregisterItemMove(callback) end
+
+registerItemMoveCallback = registerItemMove
+unregisterItemMoveCallback = unregisterItemMove
+
+--- @class ServerItemDropEvent : ServerInventoryEvent
+--- @field slot integer
+--- @field count integer
+--- @field wholeStack boolean
+--- @field item item
+
+---Check a requested drop. Return false to cancel.
+--- @param callback fun(event: ServerItemDropEvent): boolean?
+--- @return boolean
+function registerItemDrop(callback) end
+
+---Remove a previously registered ItemDrop handler.
+--- @param callback fun(event: ServerItemDropEvent): boolean?
+--- @return boolean
+function unregisterItemDrop(callback) end
+
+registerItemDropCallback = registerItemDrop
+unregisterItemDropCallback = unregisterItemDrop
+
+--- @class ServerAnvilEvent : ServerInventoryEvent
+--- @field name string Current or proposed text.
+--- @field item? item Left input.
+--- @field material? item Right input.
+
+--- @class ServerAnvilRenameEvent : ServerAnvilEvent
+--- @field previousName string Last accepted text.
+
+---Check a proposed name on each edit. Use registerAnvilResult for confirmation. Return false to cancel.
+--- @param callback fun(event: ServerAnvilRenameEvent): boolean?
+--- @return boolean
+function registerAnvilRename(callback) end
+
+---Remove a previously registered AnvilRename handler.
+--- @param callback fun(event: ServerAnvilRenameEvent): boolean?
+--- @return boolean
+function unregisterAnvilRename(callback) end
+
+registerAnvilRenameCallback = registerAnvilRename
+unregisterAnvilRenameCallback = unregisterAnvilRename
+
+--- @class ServerAnvilResultEvent : ServerAnvilEvent
+--- @field slot integer Output slot 2.
+--- @field button integer
+--- @field result item
+--- @field cost integer Level cost.
+
+---Check an attempt to take the result before the enchantment check. Return false to cancel.
+--- @param callback fun(event: ServerAnvilResultEvent): boolean?
+--- @return boolean
+function registerAnvilResult(callback) end
+
+---Remove a previously registered AnvilResult handler.
+--- @param callback fun(event: ServerAnvilResultEvent): boolean?
+--- @return boolean
+function unregisterAnvilResult(callback) end
+
+registerAnvilResultCallback = registerAnvilResult
+unregisterAnvilResultCallback = unregisterAnvilResult
+
+--- @class ServerAnvilEnchantEvent : ServerAnvilResultEvent
+--- @field book item
+--- @field enchantments table<string, integer> Result levels by enchantment ID.
+--- @field changes table<string, integer> Added or upgraded levels.
+
+---Check a book upgrade before consuming inputs and levels. Return false to cancel.
+--- @param callback fun(event: ServerAnvilEnchantEvent): boolean?
+--- @return boolean
+function registerAnvilEnchant(callback) end
+
+---Remove a previously registered AnvilEnchant handler.
+--- @param callback fun(event: ServerAnvilEnchantEvent): boolean?
+--- @return boolean
+function unregisterAnvilEnchant(callback) end
+
+registerAnvilEnchantCallback = registerAnvilEnchant
+unregisterAnvilEnchantCallback = unregisterAnvilEnchant
+
+--- @class ServerPlayerJoinEvent
+--- @field player entity
+--- @field world serverworld
+--- @field name string
+--- @field uuid string
+
+---Observe a new player connection.
+--- @param callback fun(event: ServerPlayerJoinEvent)
+--- @return boolean
+function registerPlayerJoin(callback) end
+
+---Remove a previously registered PlayerJoin handler.
+--- @param callback fun(event: ServerPlayerJoinEvent)
+--- @return boolean
+function unregisterPlayerJoin(callback) end
+
+registerPlayerJoinCallback = registerPlayerJoin
+unregisterPlayerJoinCallback = unregisterPlayerJoin
+
+--- @class ServerPlayerLeaveEvent
+--- @field player entity
+--- @field world serverworld
+--- @field name string
+--- @field uuid string
+
+---Observe a disconnect, including a kick.
+--- @param callback fun(event: ServerPlayerLeaveEvent)
+--- @return boolean
+function registerPlayerLeave(callback) end
+
+---Remove a previously registered PlayerLeave handler.
+--- @param callback fun(event: ServerPlayerLeaveEvent)
+--- @return boolean
+function unregisterPlayerLeave(callback) end
+
+registerPlayerLeaveCallback = registerPlayerLeave
+unregisterPlayerLeaveCallback = unregisterPlayerLeave
+registerPlayerQuit = registerPlayerLeave
+unregisterPlayerQuit = unregisterPlayerLeave
+registerPlayerQuitCallback = registerPlayerLeave
+unregisterPlayerQuitCallback = unregisterPlayerLeave
+
+--- @class ServerResourcePackStatusEvent
+--- @field player entity
+--- @field world serverworld
+--- @field id string Pack UUID.
+--- @field status 'ACCEPTED'|'DOWNLOADED'|'SUCCESSFULLY_LOADED'|'DECLINED'|'INVALID_URL'|'FAILED_DOWNLOAD'|'FAILED_RELOAD'|'DISCARDED'
+--- @field terminal boolean True for a final response.
+
+---Observe client responses to resource packs requested by this script.
+--- @param callback fun(event: ServerResourcePackStatusEvent)
+--- @return boolean
+function registerResourcePackStatus(callback) end
+
+---Remove a previously registered ResourcePackStatus handler.
+--- @param callback fun(event: ServerResourcePackStatusEvent)
+--- @return boolean
+function unregisterResourcePackStatus(callback) end
+
+registerResourcePackStatusCallback = registerResourcePackStatus
+unregisterResourcePackStatusCallback = unregisterResourcePackStatus
+
+--- @class ServerCommandContext
+--- @field sender string
+--- @field player? entity Nil for console commands.
+--- @field rawArgs string Unsplit arguments.
+--- @field reply fun(text: string)
+
+--- @class ServerCommandInput
+--- @field player? entity
+--- @field sender string
+--- @field args string[] Completed words.
+--- @field argIndex integer One-based index.
+--- @field currentArg string
+--- @field input string Same as currentArg.
+--- @field fullInput string
+
+--- @alias ServerSuggestion string|{text: string, tooltip?: string}
+--- @alias ServerSuggestions fun(info: ServerCommandInput): string|ServerSuggestion[]
+
+---Register a command on the server thread. Unloading the script removes its commands.
+--- @param name string Lowercase name without a slash.
+--- @param callback fun(name: string, args: string[], sender: string, ctx: ServerCommandContext): boolean|integer|nil
+--- @param suggestions? ServerSuggestions
+--- @param adminOnly? boolean Require COMMANDS_ADMIN for execution and completion. Defaults to false.
+--- @return boolean success False for an invalid or occupied name.
+function registerCommand(name, callback, suggestions, adminOnly) end
+
+---Remove a command owned by this script.
+--- @param name string
+--- @return boolean
+function unregisterCommand(name) end
+
 globals = {}

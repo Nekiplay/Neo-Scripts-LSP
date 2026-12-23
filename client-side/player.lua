@@ -53,17 +53,22 @@ function player.getBossBar() end
 --- @return boolean Return true if success
 function player.addMessage(text) end
 
----Set player rotation
+---Set camera rotation with wrapped yaw and pitch limited to [-90, 90].
 --- @param yaw number
 --- @param pitch number
+--- @return boolean? success False when a screen is open or no player is available.
 function player.setRotation(yaw, pitch) end
 
 ---Set server side player rotation
 --- @param yaw number
 --- @param pitch number
---- @param movementCorrection boolean? default true
---- @param silentMovementCorrection boolean? default false, require movementCorrection true
-function player.setSilentRotation(yaw, pitch, movementCorrection, silentMovementCorrection) end
+--- @param movementCorrection? boolean Defaults to true.
+--- @param silentMovementCorrection? boolean Requires movementCorrection. Defaults to false.
+--- @param priority? integer Defaults to 1.
+--- @return boolean? success
+function player.setSilentRotation(yaw, pitch, movementCorrection, silentMovementCorrection, priority) end
+
+player.setServerRotation = player.setSilentRotation
 
 --- Send message to server
 --- @param text string -- message
@@ -90,6 +95,8 @@ function player.getRotation() end
 --- Get player server side rotation
 --- @return rotation Player rotation
 function player.getSilentRotation() end
+
+player.getServerRotation = player.getSilentRotation
 
 --- Check if player has custom serverside rotation
 --- @return boolean
@@ -141,5 +148,78 @@ function player.getDirectionFromYawPitch(yaw, pitch) end
 --- @param distance number
 --- @return raycastResult
 function player.raycast(distance) end
+
+--- @class BlockAimPoint
+--- @field yaw number
+--- @field pitch number
+--- @field location vector3d
+
+--- @class EntityAimPoint : BlockAimPoint
+--- @field distance number Distance from the eyes to this hit.
+
+--- @class VisibleEntity
+--- @field entity entity
+--- @field angles EntityAimPoint[]
+
+--- @class VisibleBlock
+--- @field pos blockpos
+--- @field identifier string
+--- @field state block
+--- @field angles BlockAimPoint[]
+
+---Return all sampled visible aim points per target, nearest hitbox first. Longer scans do not extend reach.
+--- @param distance? number Up to 128 blocks. Defaults to the smaller of 2.99 and entity reach.
+--- @return VisibleEntity[]
+function player.getVisibleEntities(distance) end
+
+---Return one visible aim point per target, nearest hitbox first. Longer scans do not extend reach.
+--- @param distance? number Up to 128 blocks. Defaults to the smaller of 2.99 and entity reach.
+--- @return VisibleEntity[]
+function player.getReachableEntities(distance) end
+
+---Scan all directions for visible blocks. Each row groups hits at one block position.
+--- @param distance? number Up to 128 blocks. Defaults to block reach.
+--- @return VisibleBlock[]
+function player.getVisibleBlocks(distance) end
+
+---Scan all directions for visible blocks matching this ID. Each row groups hits at one block position.
+--- @param identifier string
+--- @param distance? number Up to 128 blocks. Defaults to block reach.
+--- @return VisibleBlock[]
+function player.getVisibleBlocksFromIdentifier(identifier, distance) end
+
+---Scan all directions for visible blocks matching any listed ID. Each row groups hits at one block position.
+--- @param identifiers string[]
+--- @param distance? number Up to 128 blocks. Defaults to block reach.
+--- @return VisibleBlock[]
+function player.getVisibleBlocksFromIdentifiers(identifiers, distance) end
+
+---Open a local menu with a copy of the inventory. Changes stay on the client.
+--- @overload fun(type: MenuType, title?: string, rows?: integer): LuaContainer?
+--- @param options MenuOptions
+--- @return LuaContainer? menu Nil if the screen cannot open.
+function player.openContainer(options) end
+
+---Open a local menu with a copy of the inventory. Changes stay on the client.
+--- @overload fun(type: MenuType, title?: string, rows?: integer): LuaContainer?
+--- @param options MenuOptions
+--- @return LuaContainer? menu Nil if the screen cannot open.
+function player.openMenu(options) end
+
+---Return the active Lua menu, or nil for ordinary screens.
+--- @return LuaContainer?
+function player.getOpenContainer() end
+
+---Open a local prompt. Done triggers registerSignUpdate in this script. Escape cancels.
+--- @param lines? string[] Up to four initial lines, indexed from 1.
+--- @param tag? any Passed back as event.tag.
+--- @return integer? id Nil if opening failed.
+function player.openSign(lines, tag) end
+
+---Open a local prompt. Done triggers registerSignUpdate in this script. Escape cancels.
+--- @param lines? string[] Up to four initial lines, indexed from 1.
+--- @param tag? any Passed back as event.tag.
+--- @return integer? id Nil if opening failed.
+function player.openSignEditor(lines, tag) end
 
 return player

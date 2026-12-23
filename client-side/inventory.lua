@@ -39,17 +39,23 @@ function inventory.setStack(slot, item) end
 --- @return boolean
 function inventory.setStackInContainer(slot, item) end
 
---- @param line number
+---Read a sign editor line.
+--- @param line 0|1|2|3
 --- @return string?
 function inventory.getSignText(line) end
 
---- @param line number
+---Edit a sign line before submission.
+--- @param line 0|1|2|3
 --- @param text string
---- @return string?
+--- @return boolean?
 function inventory.setSignText(line, text) end
 
 --- @return boolean status
 function inventory.doneSign() end
+
+---Submit the four lines of the current sign. Alias of doneSign.
+--- @return boolean
+function inventory.confirmSign() end
 
 --- @param slot number
 --- @return boolean status
