@@ -48,6 +48,15 @@ function player.getTab() end
 --- @return boosbar[]
 function player.getBossBar() end
 
+--- Show a local message above the hotbar.
+--- @param text string|LuaComponent|LuaComponentBuilder
+function player.actionBar(text) end
+
+--- Show a centered title on the local screen.
+--- @param title string|LuaComponent|LuaComponentBuilder
+--- @param subtitle? string|LuaComponent|LuaComponentBuilder Omit to clear the previous subtitle.
+function player.title(title, subtitle) end
+
 ---Add local message
 --- @param text string -- message
 --- @return boolean Return true if success
@@ -221,5 +230,130 @@ function player.openSign(lines, tag) end
 --- @param tag? any Passed back as event.tag.
 --- @return integer? id Nil if opening failed.
 function player.openSignEditor(lines, tag) end
+
+--- @return boolean
+function player.clearTitle() end
+
+--- @param fadeIn integer
+--- @param stay integer
+--- @param fadeOut integer
+--- @return boolean
+function player.setTitleTimes(fadeIn, stay, fadeOut) end
+
+--- @param header string|LuaComponent|LuaComponentBuilder
+--- @param footer string|LuaComponent|LuaComponentBuilder
+--- @return boolean
+function player.setTabHeaderFooter(header, footer) end
+
+--- @param title string|LuaComponent|LuaComponentBuilder
+--- @param lines table
+--- @return boolean
+function player.setSidebar(title, lines) end
+
+--- @return boolean
+function player.clearSidebar() end
+
+--- @param id string
+--- @return boolean
+function player.stopSound(id) end
+
+--- @param pos vector3d|table
+--- @return boolean
+function player.setCompassTarget(pos) end
+
+--- @param weather string
+--- @return boolean
+function player.setWeather(weather) end
+
+--- @param ticks integer
+--- @return boolean
+function player.setTime(ticks) end
+
+--- @param id string
+--- @param pos vector3d|table
+--- @param count? integer
+--- @param offset? vector3d|table
+--- @param speed? number
+--- @return boolean
+function player.sendParticle(id, pos, count, offset, speed) end
+
+--- @return boolean
+function player.closeInventory() end
+
+--- @param item any
+--- @return number
+function player.getCooldown(item) end
+
+--- @param item any
+--- @return integer
+function player.countItem(item) end
+
+--- @param item any
+--- @param amount? number
+--- @return boolean
+function player.hasItem(item, amount) end
+
+--- @param radius number
+--- @return entity[]
+function player.getNearbyPlayers(radius) end
+
+--- @param distance? number
+--- @return vector3d?
+function player.getTargetBlock(distance) end
+
+--- @param distance? number
+--- @return entity?
+function player.getTargetEntity(distance) end
+
+--- @return string
+function player.getLocale() end
+
+--- @return integer
+function player.getPing() end
+
+--- Read a signed or writable book, defaulting to the main hand.
+--- @param book? item
+--- @return LuaBookEvent?
+function player.readBook(book) end
+
+--- Display a written book, a page list or a table with title, author and pages.
+--- @param book LuaBookOptions|item|string|table
+--- @return boolean
+function player.openBook(book) end
+
+--- @param title string|LuaComponent|LuaComponentBuilder
+--- @param description any
+--- @param item? any
+--- @return boolean
+function player.sendToast(title, description, item) end
+
+--- @param options table
+--- @return table
+function player.createBossBar(options) end
+
+--- @param delay integer
+--- @param callback function
+--- @return table
+function player.runLater(delay, callback) end
+
+--- @param delay integer
+--- @param period integer
+--- @param callback function
+--- @return table
+function player.runRepeating(delay, period, callback) end
+
+--- @param callback function
+--- @return boolean
+function player.runSync(callback) end
+
+--- @param callback function
+--- @return table
+function player.runAsync(callback) end
+
+--- Open a local book editor. Listen with registerBookUpdate.
+--- @param pages? string[]
+--- @param tag? any
+--- @return boolean
+function player.openBookEditor(pages, tag) end
 
 return player

@@ -280,4 +280,7 @@ function serverworld.playSoundForPlayer(player, sound, volume, pitch) end
 --- @return boolean
 function serverworld.playPrivateSound(player, sound, volume, pitch) end
 
+--- @return table region
+function serverworld.createRegion(first, last) end
+
 return serverworld

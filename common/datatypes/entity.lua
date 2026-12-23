@@ -5,6 +5,10 @@
 --- @field duration number
 --- @field amplifier number
 
+--- @class LuaComponent
+
+--- @class LuaComponentBuilder
+
 --- @class entity
 --- @field id string Entity id
 --- @field uuid string Entity uuid
@@ -144,13 +148,279 @@ function entity.add_passenger(passenger) end
 --- @return boolean success False if the entity is not a passenger
 function entity.remove_passenger(passenger) end
 
---- Teleport entity to a position work only for local player
+--- Server players only. Send a private system message to this player's chat.
+--- @param text string|LuaComponent|LuaComponentBuilder
+function entity.sendMessage(text) end
+
+--- Server players only. Show a message above this player's hotbar.
+--- @param text string|LuaComponent|LuaComponentBuilder
+function entity.actionBar(text) end
+
+--- Server players only. Show a centered title to this player.
+--- @param title string|LuaComponent|LuaComponentBuilder
+--- @param subtitle? string|LuaComponent|LuaComponentBuilder Omit to clear the previous subtitle.
+function entity.title(title, subtitle) end
+
+--- @return boolean
+function entity.clearTitle() end
+
+--- @param fadeIn integer
+--- @param stay integer
+--- @param fadeOut integer
+--- @return boolean
+function entity.setTitleTimes(fadeIn, stay, fadeOut) end
+
+--- @param header string|LuaComponent|LuaComponentBuilder
+--- @param footer string|LuaComponent|LuaComponentBuilder
+--- @return boolean
+function entity.setTabHeaderFooter(header, footer) end
+
+--- @param title string|LuaComponent|LuaComponentBuilder
+--- @param lines table
+--- @return boolean
+function entity.setSidebar(title, lines) end
+
+--- @return boolean
+function entity.clearSidebar() end
+
+--- @param id string
+--- @return boolean
+function entity.stopSound(id) end
+
+--- @param pos vector3d|table
+--- @return boolean
+function entity.setCompassTarget(pos) end
+
+--- @param weather string
+--- @return boolean
+function entity.setWeather(weather) end
+
+--- @param ticks integer
+--- @return boolean
+function entity.setTime(ticks) end
+
+--- @param id string
+--- @param pos vector3d|table
+--- @param count? integer
+--- @param offset? vector3d|table
+--- @param speed? number
+--- @return boolean
+function entity.sendParticle(id, pos, count, offset, speed) end
+
+--- @return boolean
+function entity.closeInventory() end
+
+--- @param item any
+--- @return number
+function entity.getCooldown(item) end
+
+--- @param item any
+--- @return integer
+function entity.countItem(item) end
+
+--- @param item any
+--- @param amount? number
+--- @return boolean
+function entity.hasItem(item, amount) end
+
+--- @param radius number
+--- @return entity[]
+function entity.getNearbyPlayers(radius) end
+
+--- @param distance? number
+--- @return vector3d?
+function entity.getTargetBlock(distance) end
+
+--- @param distance? number
+--- @return entity?
+function entity.getTargetEntity(distance) end
+
+--- @return string
+function entity.getLocale() end
+
+--- @return integer
+function entity.getPing() end
+
+--- Read a signed or writable book, defaulting to the main hand.
+--- @param book? item
+--- @return LuaBookEvent?
+function entity.readBook(book) end
+
+--- Display a written book, a page list or a table with title, author and pages.
+--- @param book LuaBookOptions|item|string|table
+--- @return boolean
+function entity.openBook(book) end
+
+--- @param title string|LuaComponent|LuaComponentBuilder
+--- @param description any
+--- @param item? any
+--- @return boolean
+function entity.sendToast(title, description, item) end
+
+--- @param namespace? string
+--- @return table
+function entity.getData(namespace) end
+
+--- @return integer
+function entity.getPlayTime() end
+
+--- @param id string
+--- @return integer
+function entity.getStatistic(id) end
+
+--- @param amount? number
+--- @return boolean
+function entity.heal(amount) end
+
+--- @return boolean
+function entity.kill() end
+
+--- @param amount number
+--- @param attacker? entity
+--- @return boolean
+function entity.damage(amount, attacker) end
+
+--- @return boolean
+function entity.respawn() end
+
+--- @param pos vector3d|table
+--- @return boolean
+function entity.setRespawnPoint(pos) end
+
+--- @param world serverworld
+--- @param pos vector3d|table
+--- @param yaw? number
+--- @param pitch? number
+--- @return boolean
+function entity.teleportTo(world, pos, yaw, pitch) end
+
+--- @param velocity vector3d|table
+--- @return boolean
+function entity.setVelocity(velocity) end
+
+--- @param enabled boolean
+--- @return boolean
+function entity.setAllowFlight(enabled) end
+
+--- @param enabled boolean
+--- @return boolean
+function entity.setFlying(enabled) end
+
+--- @param enabled boolean
+--- @return boolean
+function entity.setInvulnerable(enabled) end
+
+--- @param enabled boolean
+--- @return boolean
+function entity.freeze(enabled) end
+
+--- @return boolean
+function entity.clearEffects() end
+
+--- @return boolean
+function entity.resetFallDistance() end
+
+--- @param target? entity
+--- @return boolean
+function entity.setSpectatorTarget(target) end
+
+--- @param text string|LuaComponent|LuaComponentBuilder
+--- @return boolean
+function entity.sendClickableMessage(text) end
+
+--- @param pos vector3d|table
+--- @param block string
+--- @return boolean
+function entity.sendBlockChange(pos, block) end
+
+--- @param pos vector3d|table
+--- @return boolean
+function entity.resetBlockChange(pos) end
+
+--- @param item any
+--- @param amount? number
+--- @return boolean
+function entity.giveItem(item, amount) end
+
+--- @param item any
+--- @param amount? number
+--- @return integer
+function entity.removeItem(item, amount) end
+
+--- @return boolean
+function entity.clearInventory() end
+
+--- @return boolean
+function entity.updateInventory() end
+
+--- @param item any
+--- @param ticks integer
+--- @return boolean
+function entity.setCooldown(item, ticks) end
+
+--- @return userdata
+function entity.saveState() end
+
+--- @param state userdata
+--- @return boolean
+function entity.restoreState(state) end
+
+--- @param text? string|LuaComponent|LuaComponentBuilder
+--- @return boolean
+function entity.setTabName(text) end
+
+--- @param target entity
+--- @return boolean
+function entity.hideEntity(target) end
+
+--- @param target entity
+--- @return boolean
+function entity.hidePlayer(target) end
+
+--- @param target entity
+--- @return boolean
+function entity.showEntity(target) end
+
+--- @param target entity
+--- @return boolean
+function entity.showPlayer(target) end
+
+--- @param target entity
+--- @return boolean
+function entity.canSee(target) end
+
+--- @param target entity
+--- @param enabled boolean
+--- @return boolean
+function entity.setGlowingFor(target, enabled) end
+
+--- @param target entity
+--- @param text string|LuaComponent|LuaComponentBuilder
+--- @return boolean
+function entity.setEntityNameFor(target, text) end
+
+--- @class LuaBookEvent
+--- @field player entity
+--- @field pages string[] One-based plain text pages.
+--- @field text string Pages joined by a newline.
+--- @field signed boolean
+--- @field title string Empty for writable books.
+--- @field author string Empty for writable books.
+--- @field slot integer Inventory slot, or -1 for a virtual book or a read event.
+--- @field id? integer Virtual server prompt ID.
+--- @field tag? any Script prompt tag.
+--- @class LuaBookOptions
+--- @field title? string Up to 32 characters.
+--- @field author? string
+--- @field pages (string|LuaComponent|LuaComponentBuilder)[]
+
+--- Server scripts can teleport players and other entities within their current world. Client scripts can only move the local player, and the server may correct the position.
 --- @param x number
 --- @param y number
 --- @param z number
---- @param on_ground boolean
+--- @param on_ground? boolean Client only, defaults to true
 --- @return boolean status
---- @overload fun(pos: vector3d, on_ground: boolean): boolean
+--- @overload fun(pos: vector3d, on_ground?: boolean): boolean
 function entity.teleport(x, y, z, on_ground) end
 
 --- @class rotation3

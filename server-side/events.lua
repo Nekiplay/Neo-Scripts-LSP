@@ -639,4 +639,390 @@ function registerCommand(name, callback, suggestions, adminOnly) end
 --- @return boolean
 function unregisterCommand(name) end
 
+--- @class ServerDamageEvent
+--- @field entity entity Victim.
+--- @field player? entity Present for player victims.
+--- @field attacker? entity Causing entity.
+--- @field direct? entity Direct source, e.g. an arrow.
+--- @field source string Damage source ID.
+--- @field damage number Incoming damage before mitigation.
+
+--- @param callback fun(event: ServerDamageEvent): boolean|number|table|nil
+--- @return boolean
+function registerEntityDamage(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterEntityDamage(callback) end
+onEntityDamage = registerEntityDamage
+registerEntityDamageCallback = registerEntityDamage
+unregisterEntityDamageCallback = unregisterEntityDamage
+
+--- @param callback fun(event: ServerDamageEvent): boolean|number|table|nil
+--- @return boolean
+function registerPlayerDamage(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterPlayerDamage(callback) end
+onPlayerDamage = registerPlayerDamage
+registerPlayerDamageCallback = registerPlayerDamage
+unregisterPlayerDamageCallback = unregisterPlayerDamage
+
+--- @param callback fun(event: table): boolean|string|table|nil
+--- @return boolean
+function registerPlayerChat(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterPlayerChat(callback) end
+onPlayerChat = registerPlayerChat
+registerPlayerChatCallback = registerPlayerChat
+unregisterPlayerChatCallback = unregisterPlayerChat
+
+--- @param callback fun(event: table): boolean|string|table|nil
+--- @return boolean
+function registerPlayerCommand(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterPlayerCommand(callback) end
+onPlayerCommand = registerPlayerCommand
+registerPlayerCommandCallback = registerPlayerCommand
+unregisterPlayerCommandCallback = unregisterPlayerCommand
+
+--- @param callback fun(event: table): boolean|string|table|nil
+--- @return boolean
+function registerInventoryClose(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterInventoryClose(callback) end
+onInventoryClose = registerInventoryClose
+registerInventoryCloseCallback = registerInventoryClose
+unregisterInventoryCloseCallback = unregisterInventoryClose
+
+--- @param callback fun(event: table): boolean|string|table|nil
+--- @return boolean
+function registerBeforeInventoryClose(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterBeforeInventoryClose(callback) end
+onBeforeInventoryClose = registerBeforeInventoryClose
+registerBeforeInventoryCloseCallback = registerBeforeInventoryClose
+unregisterBeforeInventoryCloseCallback = unregisterBeforeInventoryClose
+
+--- @param callback fun(event: table): boolean|string|table|nil
+--- @return boolean
+function registerChestClose(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterChestClose(callback) end
+onChestClose = registerChestClose
+registerChestCloseCallback = registerChestClose
+unregisterChestCloseCallback = unregisterChestClose
+
+--- @param callback fun(event: table): boolean|string|table|nil
+--- @return boolean
+function registerBeforeChestClose(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterBeforeChestClose(callback) end
+onBeforeChestClose = registerBeforeChestClose
+registerBeforeChestCloseCallback = registerBeforeChestClose
+unregisterBeforeChestCloseCallback = unregisterBeforeChestClose
+
+--- @param callback fun(event: table): boolean|string|table|nil
+--- @return boolean
+function registerAnvilClose(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterAnvilClose(callback) end
+onAnvilClose = registerAnvilClose
+registerAnvilCloseCallback = registerAnvilClose
+unregisterAnvilCloseCallback = unregisterAnvilClose
+
+--- @param callback fun(event: table): boolean|string|table|nil
+--- @return boolean
+function registerBeforeAnvilClose(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterBeforeAnvilClose(callback) end
+onBeforeAnvilClose = registerBeforeAnvilClose
+registerBeforeAnvilCloseCallback = registerBeforeAnvilClose
+unregisterBeforeAnvilCloseCallback = unregisterBeforeAnvilClose
+
+--- @param callback fun(event: table): boolean|string|table|nil
+--- @return boolean
+function registerHopperClose(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterHopperClose(callback) end
+onHopperClose = registerHopperClose
+registerHopperCloseCallback = registerHopperClose
+unregisterHopperCloseCallback = unregisterHopperClose
+
+--- @param callback fun(event: table): boolean|string|table|nil
+--- @return boolean
+function registerBeforeHopperClose(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterBeforeHopperClose(callback) end
+onBeforeHopperClose = registerBeforeHopperClose
+registerBeforeHopperCloseCallback = registerBeforeHopperClose
+unregisterBeforeHopperCloseCallback = unregisterBeforeHopperClose
+
+--- @param callback fun(event: table): boolean|string|table|nil
+--- @return boolean
+function registerShulkerClose(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterShulkerClose(callback) end
+onShulkerClose = registerShulkerClose
+registerShulkerCloseCallback = registerShulkerClose
+unregisterShulkerCloseCallback = unregisterShulkerClose
+
+--- @param callback fun(event: table): boolean|string|table|nil
+--- @return boolean
+function registerBeforeShulkerClose(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterBeforeShulkerClose(callback) end
+onBeforeShulkerClose = registerBeforeShulkerClose
+registerBeforeShulkerCloseCallback = registerBeforeShulkerClose
+unregisterBeforeShulkerCloseCallback = unregisterBeforeShulkerClose
+
+--- @param callback fun(event: table): boolean|string|table|nil
+--- @return boolean
+function registerSignClose(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterSignClose(callback) end
+onSignClose = registerSignClose
+registerSignCloseCallback = registerSignClose
+unregisterSignCloseCallback = unregisterSignClose
+
+--- @param callback fun(event: table): boolean|string|table|nil
+--- @return boolean
+function registerBeforeSignClose(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterBeforeSignClose(callback) end
+onBeforeSignClose = registerBeforeSignClose
+registerBeforeSignCloseCallback = registerBeforeSignClose
+unregisterBeforeSignCloseCallback = unregisterBeforeSignClose
+
+--- @param callback fun(event: table): boolean|string|table|nil
+--- @return boolean
+function registerPlayerDeath(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterPlayerDeath(callback) end
+onPlayerDeath = registerPlayerDeath
+registerPlayerDeathCallback = registerPlayerDeath
+unregisterPlayerDeathCallback = unregisterPlayerDeath
+
+--- @param callback fun(event: table): boolean|string|table|nil
+--- @return boolean
+function registerPlayerKill(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterPlayerKill(callback) end
+onPlayerKill = registerPlayerKill
+registerPlayerKillCallback = registerPlayerKill
+unregisterPlayerKillCallback = unregisterPlayerKill
+
+--- @param callback fun(event: table): boolean|string|table|nil
+--- @return boolean
+function registerPlayerRespawn(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterPlayerRespawn(callback) end
+onPlayerRespawn = registerPlayerRespawn
+registerPlayerRespawnCallback = registerPlayerRespawn
+unregisterPlayerRespawnCallback = unregisterPlayerRespawn
+
+--- @param callback fun(event: table): boolean|string|table|nil
+--- @return boolean
+function registerPlayerJump(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterPlayerJump(callback) end
+onPlayerJump = registerPlayerJump
+registerPlayerJumpCallback = registerPlayerJump
+unregisterPlayerJumpCallback = unregisterPlayerJump
+
+--- @param callback fun(event: table): boolean|string|table|nil
+--- @return boolean
+function registerPlayerGameModeChange(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterPlayerGameModeChange(callback) end
+onPlayerGameModeChange = registerPlayerGameModeChange
+registerPlayerGameModeChangeCallback = registerPlayerGameModeChange
+unregisterPlayerGameModeChangeCallback = unregisterPlayerGameModeChange
+
+--- @param callback fun(event: table): boolean|string|table|nil
+--- @return boolean
+function registerPlayerTeleport(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterPlayerTeleport(callback) end
+onPlayerTeleport = registerPlayerTeleport
+registerPlayerTeleportCallback = registerPlayerTeleport
+unregisterPlayerTeleportCallback = unregisterPlayerTeleport
+
+--- @param callback fun(event: table): boolean|string|table|nil
+--- @return boolean
+function registerPlayerChangeWorld(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterPlayerChangeWorld(callback) end
+onPlayerChangeWorld = registerPlayerChangeWorld
+registerPlayerChangeWorldCallback = registerPlayerChangeWorld
+unregisterPlayerChangeWorldCallback = unregisterPlayerChangeWorld
+
+--- @param callback fun(event: table): boolean|string|table|nil
+--- @return boolean
+function registerPlayerPickupItem(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterPlayerPickupItem(callback) end
+onPlayerPickupItem = registerPlayerPickupItem
+registerPlayerPickupItemCallback = registerPlayerPickupItem
+unregisterPlayerPickupItemCallback = unregisterPlayerPickupItem
+
+--- @param callback fun(event: table): boolean|string|table|nil
+--- @return boolean
+function registerPlayerConsumeItem(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterPlayerConsumeItem(callback) end
+onPlayerConsumeItem = registerPlayerConsumeItem
+registerPlayerConsumeItemCallback = registerPlayerConsumeItem
+unregisterPlayerConsumeItemCallback = unregisterPlayerConsumeItem
+
+--- @param callback fun(event: table): boolean|string|table|nil
+--- @return boolean
+function registerPlayerHungerChange(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterPlayerHungerChange(callback) end
+onPlayerHungerChange = registerPlayerHungerChange
+registerPlayerHungerChangeCallback = registerPlayerHungerChange
+unregisterPlayerHungerChangeCallback = unregisterPlayerHungerChange
+
+--- @param callback fun(event: table): boolean|string|table|nil
+--- @return boolean
+function registerPlayerSneak(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterPlayerSneak(callback) end
+onPlayerSneak = registerPlayerSneak
+registerPlayerSneakCallback = registerPlayerSneak
+unregisterPlayerSneakCallback = unregisterPlayerSneak
+
+--- @param callback fun(event: table): boolean|string|table|nil
+--- @return boolean
+function registerPlayerSprint(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterPlayerSprint(callback) end
+onPlayerSprint = registerPlayerSprint
+registerPlayerSprintCallback = registerPlayerSprint
+unregisterPlayerSprintCallback = unregisterPlayerSprint
+
+--- @param callback fun(event: table): boolean|string|table|nil
+--- @return boolean
+function registerEntityDeath(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterEntityDeath(callback) end
+onEntityDeath = registerEntityDeath
+registerEntityDeathCallback = registerEntityDeath
+unregisterEntityDeathCallback = unregisterEntityDeath
+
+--- @param callback fun(event: table): boolean|string|table|nil
+--- @return boolean
+function registerEntitySpawn(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterEntitySpawn(callback) end
+onEntitySpawn = registerEntitySpawn
+registerEntitySpawnCallback = registerEntitySpawn
+unregisterEntitySpawnCallback = unregisterEntitySpawn
+
+--- @param callback fun(event: table): boolean|string|table|nil
+--- @return boolean
+function registerProjectileHit(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterProjectileHit(callback) end
+onProjectileHit = registerProjectileHit
+registerProjectileHitCallback = registerProjectileHit
+unregisterProjectileHitCallback = unregisterProjectileHit
+
+--- @param callback fun(event: table): boolean|string|table|nil
+--- @return boolean
+function registerBlockPlace(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterBlockPlace(callback) end
+onBlockPlace = registerBlockPlace
+registerBlockPlaceCallback = registerBlockPlace
+unregisterBlockPlaceCallback = unregisterBlockPlace
+
+--- @param callback fun(event: table): boolean|string|table|nil
+--- @return boolean
+function registerExplosion(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterExplosion(callback) end
+onExplosion = registerExplosion
+registerExplosionCallback = registerExplosion
+unregisterExplosionCallback = unregisterExplosion
+
+--- Read the pages when opening a book.
+--- @param callback fun(event: LuaBookEvent): boolean|table|nil
+--- @return boolean
+function registerBookOpen(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterBookOpen(callback) end
+onBookOpen = registerBookOpen
+registerBookOpenCallback = registerBookOpen
+unregisterBookOpenCallback = unregisterBookOpen
+
+--- Receive pages on save or signing.
+--- @param callback fun(event: LuaBookEvent): boolean|table|nil
+--- @return boolean
+function registerBookUpdate(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterBookUpdate(callback) end
+onBookUpdate = registerBookUpdate
+registerBookUpdateCallback = registerBookUpdate
+unregisterBookUpdateCallback = unregisterBookUpdate
+
+--- Receive pages when saving an unsigned book.
+--- @param callback fun(event: LuaBookEvent): boolean|table|nil
+--- @return boolean
+function registerBookEdit(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterBookEdit(callback) end
+onBookEdit = registerBookEdit
+registerBookEditCallback = registerBookEdit
+unregisterBookEditCallback = unregisterBookEdit
+
+--- Receive pages and the title when signing.
+--- @param callback fun(event: LuaBookEvent): boolean|table|nil
+--- @return boolean
+function registerBookSign(callback) end
+--- @param callback function
+--- @return boolean
+function unregisterBookSign(callback) end
+onBookSign = registerBookSign
+registerBookSignCallback = registerBookSign
+unregisterBookSignCallback = unregisterBookSign
+
+onBookRead = onBookOpen
+registerBookRead = registerBookOpen
+unregisterBookRead = unregisterBookOpen
+
 globals = {}

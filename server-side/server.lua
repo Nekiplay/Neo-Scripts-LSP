@@ -299,4 +299,60 @@ function server.isOp(target) end
 --- @return boolean
 function server.isBanned(target) end
 
+--- Open a read-only book for one online player.
+--- @param player entity|string
+--- @param book LuaBookOptions|item|string|table
+--- @return boolean?
+function server.openBook(player, book) end
+
+--- Read a book, defaulting to the player's main hand.
+--- @param player entity|string
+--- @param book? item
+--- @return LuaBookEvent?
+function server.readBook(player, book) end
+
+--- Open an editor directly on supported clients. Vanilla players use the temporary book in a free hotbar slot. Listen with registerBookUpdate.
+--- @param player entity|string
+--- @param pages? string[]
+--- @param tag? any
+--- @param forceVanilla? boolean Use the hotbar even when Neo-Scripts is available.
+--- @return integer? id Nil when no free hotbar slot is available.
+function server.openBookEditor(player, pages, tag, forceVanilla) end
+
+--- @param options table
+--- @return table
+function server.createBossBar(options) end
+
+--- @param delay integer
+--- @param callback function
+--- @return table
+function server.runLater(delay, callback) end
+
+--- @param delay integer
+--- @param period integer
+--- @param callback function
+--- @return table
+function server.runRepeating(delay, period, callback) end
+
+--- @param callback function
+--- @return boolean
+function server.runSync(callback) end
+
+--- @param callback function
+--- @return table
+function server.runAsync(callback) end
+
+--- @param uuid string
+--- @return table?
+function server.getOfflinePlayer(uuid) end
+
+--- @param title string|LuaComponent|LuaComponentBuilder
+--- @param subtitle? string|LuaComponent|LuaComponentBuilder
+--- @return boolean
+function server.broadcastTitle(title, subtitle) end
+
+--- @param text string|LuaComponent|LuaComponentBuilder
+--- @return boolean
+function server.broadcastActionBar(text) end
+
 return server
