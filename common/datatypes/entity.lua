@@ -152,11 +152,11 @@ function entity.remove_passenger(passenger) end
 --- @param text string|LuaComponent|LuaComponentBuilder
 function entity.sendMessage(text) end
 
---- Server players only. Show a message above this player's hotbar.
+--- Server player or local client player. Show a message above this player's hotbar.
 --- @param text string|LuaComponent|LuaComponentBuilder
 function entity.actionBar(text) end
 
---- Server players only. Show a centered title to this player.
+--- Server player or local client player. Show a centered title to this player.
 --- @param title string|LuaComponent|LuaComponentBuilder
 --- @param subtitle? string|LuaComponent|LuaComponentBuilder Omit to clear the previous subtitle.
 function entity.title(title, subtitle) end
@@ -191,7 +191,7 @@ function entity.stopSound(id) end
 --- @return boolean
 function entity.setCompassTarget(pos) end
 
---- @param weather string
+--- @param weather "clear"|"rain"|"thunder" Visual only, for a server player or the local client player.
 --- @return boolean
 function entity.setWeather(weather) end
 
@@ -257,8 +257,9 @@ function entity.openBook(book) end
 --- @return boolean
 function entity.sendToast(title, description, item) end
 
---- @param namespace? string
---- @return table
+---Server players only. Persistent storage shared by scripts using the same player UUID and namespace.
+--- @param namespace? string Defaults to "default".
+--- @return storage
 function entity.getData(namespace) end
 
 --- @return integer
