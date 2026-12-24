@@ -1,6 +1,12 @@
 --- @meta
 ---
 --- @class twoRenderer
+--- @field mouseX number Current mouse x in GUI-scaled screen coordinates
+--- @field mouseY number Current mouse y in GUI-scaled screen coordinates
+--- @field leftMouseDown boolean Whether the left mouse button is down
+--- @field rightMouseDown boolean Whether the right mouse button is down
+--- @field screenWidth number GUI-scaled screen width
+--- @field screenHeight number GUI-scaled screen height
 local twoRenderer = {}
 
 --- @class scale
@@ -75,3 +81,28 @@ function twoRenderer.renderPolygon(points, red, green, blue, alpha) end
 --- @param scale number
 --- @return boolean
 function twoRenderer.renderItemStack(x, y, itemStack, scale) end
+
+--- Draws a filled circle using scanlines. Alpha is 0-255.
+--- @param x number Center x
+--- @param y number Center y
+--- @param radius number Radius in GUI-scaled pixels
+--- @param red number
+--- @param green number
+--- @param blue number
+--- @param alpha number
+--- @return boolean
+function twoRenderer.renderCircle(x, y, radius, red, green, blue, alpha) end
+
+--- Draws a filled ring sector using non-overlapping scanlines. Angles are radians.
+--- @param x number Center x
+--- @param y number Center y
+--- @param outerRadius number
+--- @param innerRadius number
+--- @param startAngle number Start angle in radians
+--- @param endAngle number End angle in radians
+--- @param red number
+--- @param green number
+--- @param blue number
+--- @param alpha number
+--- @return boolean
+function twoRenderer.renderArc(x, y, outerRadius, innerRadius, startAngle, endAngle, red, green, blue, alpha) end

@@ -107,3 +107,11 @@ function input.getBreakingProgress() end
 --- @param progress number 0-1
 --- @return boolean
 function input.setBreakingProgress(progress) end
+
+--- Releases the captured mouse and shows the cursor.
+--- @return boolean
+function input.grabMouse() end
+
+--- Captures the mouse and hides the cursor.
+--- @return boolean
+function input.ungrabMouse() end

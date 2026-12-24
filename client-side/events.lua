@@ -776,3 +776,14 @@ registerBookRead = registerBookOpen
 unregisterBookRead = unregisterBookOpen
 
 globals = {}
+
+--- Registers a mouse button callback. Return false to consume the event.
+--- Buttons are 0 (left), 1 (right), and 2 (middle).
+--- Actions are "Press", "Release", and "Repeat".
+--- @param callback fun(button: number, action: string): boolean|nil
+--- @return boolean
+function registerMouseButtonEvent(callback) end
+
+--- @param callback fun(button: number, action: string): boolean|nil
+--- @return boolean
+function unregisterMouseButtonEvent(callback) end
