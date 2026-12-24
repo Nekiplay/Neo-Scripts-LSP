@@ -7,6 +7,12 @@ local modules = {}
 --- @return boolean
 function modules.loadScript(path) end
 
+--- Runs Lua source in the calling script environment and returns all values.
+--- Server scripts keep their server restrictions when loading code this way.
+--- @param source string Lua source
+--- @return any ...
+function modules.loadScriptFromCode(source) end
+
 --- @param name string
 --- @return boolean
 function modules.unloadScript(name) end
