@@ -43,6 +43,13 @@ function server.getOnlinePlayers() end
 --- @return entity?
 function server.getPlayer(name_or_uuid) end
 
+---Asks an online Neo Scripts client to run Lua source. Calls from player join callbacks wait for login and channel negotiation.
+---The client policy for this server may prompt, allow automatically or deny the request.
+--- @param player entity Online player entity, name, or UUID
+--- @param name string Script name, 1-48 letters, digits, dots, underscores or hyphens
+--- @param source string Lua source, 1-30000 UTF-8 bytes
+--- @return string? request_id Nil if another request is pending
+function server.requestClientScript(player, name, source) end
 ---Broadcasts a message to all players (string or text component).
 --- @param message string Message text or text component
 --- @return boolean success
