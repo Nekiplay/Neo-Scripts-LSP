@@ -171,10 +171,11 @@ function worldRenderer.renderText(x, y, z, text, scale, red, green, blue, throug
 --- @return boolean?
 function worldRenderer.renderImage(path, x, y, z, width, height, regionWidth, regionHeight, offsetX, offsetY, offsetZ, red, green, blue, alpha, throughWalls, yaw, pitch, roll) end
 
---- A vector, named coordinates or an indexed triple in x, y, z order.
+--- World position in blocks. Use a vector3d, {x = 10, y = 65, z = 20} or {10, 65, 20}.
 --- @alias WorldDrawPoint vector3d|{x: number, y: number, z: number}|number[]
 
 --- Draws a straight segment.
+--- Each WorldDrawPoint accepts a vector3d, {x = 10, y = 65, z = 20} or {10, 65, 20} in blocks.
 --- @param x1 number Vertex 1 x in blocks.
 --- @param y1 number Vertex 1 y in blocks.
 --- @param z1 number Vertex 1 z in blocks.
@@ -192,6 +193,7 @@ function worldRenderer.renderImage(path, x, y, z, width, height, regionWidth, re
 function worldRenderer.renderLine(x1, y1, z1, x2, y2, z2, red, green, blue, alpha, lineWidth, throughWalls) end
 
 --- Draws a connected path.
+--- Each WorldDrawPoint accepts a vector3d, {x = 10, y = 65, z = 20} or {10, 65, 20} in blocks.
 --- @param points WorldDrawPoint[] 2–1024 points in drawing order.
 --- @param red? integer 0–255, default 255.
 --- @param green? integer 0–255, default 255.
@@ -204,6 +206,7 @@ function worldRenderer.renderLine(x1, y1, z1, x2, y2, z2, red, green, blue, alph
 function worldRenderer.renderPolyline(points, red, green, blue, alpha, lineWidth, throughWalls, closed) end
 
 --- Draws a triangle.
+--- Each WorldDrawPoint accepts a vector3d, {x = 10, y = 65, z = 20} or {10, 65, 20} in blocks.
 --- @param x1 number Vertex 1 x in blocks.
 --- @param y1 number Vertex 1 y in blocks.
 --- @param z1 number Vertex 1 z in blocks.
@@ -224,6 +227,7 @@ function worldRenderer.renderPolyline(points, red, green, blue, alpha, lineWidth
 function worldRenderer.renderTriangle(x1, y1, z1, x2, y2, z2, x3, y3, z3, red, green, blue, alpha, lineWidth, throughWalls) end
 
 --- Fills a triangle.
+--- Each WorldDrawPoint accepts a vector3d, {x = 10, y = 65, z = 20} or {10, 65, 20} in blocks.
 --- @param x1 number Vertex 1 x in blocks.
 --- @param y1 number Vertex 1 y in blocks.
 --- @param z1 number Vertex 1 z in blocks.
@@ -243,6 +247,7 @@ function worldRenderer.renderTriangle(x1, y1, z1, x2, y2, z2, x3, y3, z3, red, g
 function worldRenderer.renderTriangleFilled(x1, y1, z1, x2, y2, z2, x3, y3, z3, red, green, blue, alpha, throughWalls) end
 
 --- Draws a quadrilateral.
+--- Each WorldDrawPoint accepts a vector3d, {x = 10, y = 65, z = 20} or {10, 65, 20} in blocks.
 --- @param x1 number Vertex 1 x in blocks.
 --- @param y1 number Vertex 1 y in blocks.
 --- @param z1 number Vertex 1 z in blocks.
@@ -266,6 +271,7 @@ function worldRenderer.renderTriangleFilled(x1, y1, z1, x2, y2, z2, x3, y3, z3, 
 function worldRenderer.renderOutlineQuad(x1, y1, z1, x2, y2, z2, x3, y3, z3, x4, y4, z4, red, green, blue, alpha, lineWidth, throughWalls) end
 
 --- Fills a quadrilateral.
+--- Each WorldDrawPoint accepts a vector3d, {x = 10, y = 65, z = 20} or {10, 65, 20} in blocks.
 --- @param x1 number Vertex 1 x in blocks.
 --- @param y1 number Vertex 1 y in blocks.
 --- @param z1 number Vertex 1 z in blocks.
@@ -288,6 +294,7 @@ function worldRenderer.renderOutlineQuad(x1, y1, z1, x2, y2, z2, x3, y3, z3, x4,
 function worldRenderer.renderQuadFilled(x1, y1, z1, x2, y2, z2, x3, y3, z3, x4, y4, z4, red, green, blue, alpha, throughWalls) end
 
 --- Fills a convex polygon.
+--- Each WorldDrawPoint accepts a vector3d, {x = 10, y = 65, z = 20} or {10, 65, 20} in blocks.
 --- @param points WorldDrawPoint[] 3–1024 vertices in perimeter order.
 --- @param red? integer 0–255, default 255.
 --- @param green? integer 0–255, default 255.
@@ -298,6 +305,7 @@ function worldRenderer.renderQuadFilled(x1, y1, z1, x2, y2, z2, x3, y3, z3, x4, 
 function worldRenderer.renderConvexPolyFilled(points, red, green, blue, alpha, throughWalls) end
 
 --- Draws a quadratic Bézier curve.
+--- Each WorldDrawPoint accepts a vector3d, {x = 10, y = 65, z = 20} or {10, 65, 20} in blocks.
 --- @param x1 number Start x in blocks.
 --- @param y1 number Start y in blocks.
 --- @param z1 number Start z in blocks.
@@ -318,6 +326,7 @@ function worldRenderer.renderConvexPolyFilled(points, red, green, blue, alpha, t
 function worldRenderer.renderBezierQuadratic(x1, y1, z1, x2, y2, z2, x3, y3, z3, red, green, blue, alpha, lineWidth, throughWalls) end
 
 --- Draws a cubic Bézier curve.
+--- Each WorldDrawPoint accepts a vector3d, {x = 10, y = 65, z = 20} or {10, 65, 20} in blocks.
 --- @param x1 number Start x in blocks.
 --- @param y1 number Start y in blocks.
 --- @param z1 number Start z in blocks.
@@ -341,6 +350,7 @@ function worldRenderer.renderBezierQuadratic(x1, y1, z1, x2, y2, z2, x3, y3, z3,
 function worldRenderer.renderBezierCubic(x1, y1, z1, x2, y2, z2, x3, y3, z3, x4, y4, z4, red, green, blue, alpha, lineWidth, throughWalls) end
 
 --- Draws an ellipse.
+--- Each WorldDrawPoint accepts a vector3d, {x = 10, y = 65, z = 20} or {10, 65, 20} in blocks.
 --- @param x number Center x in blocks.
 --- @param y number Center y in blocks.
 --- @param z number Center z in blocks.
@@ -360,6 +370,7 @@ function worldRenderer.renderBezierCubic(x1, y1, z1, x2, y2, z2, x3, y3, z3, x4,
 function worldRenderer.renderEllipse(x, y, z, rx, ry, yaw, pitch, roll, red, green, blue, alpha, lineWidth, throughWalls) end
 
 --- Fills an ellipse.
+--- Each WorldDrawPoint accepts a vector3d, {x = 10, y = 65, z = 20} or {10, 65, 20} in blocks.
 --- @param x number Center x in blocks.
 --- @param y number Center y in blocks.
 --- @param z number Center z in blocks.
@@ -378,6 +389,7 @@ function worldRenderer.renderEllipse(x, y, z, rx, ry, yaw, pitch, roll, red, gre
 function worldRenderer.renderEllipseFilled(x, y, z, rx, ry, yaw, pitch, roll, red, green, blue, alpha, throughWalls) end
 
 --- Draws a regular polygon.
+--- Each WorldDrawPoint accepts a vector3d, {x = 10, y = 65, z = 20} or {10, 65, 20} in blocks.
 --- @param x number Center x in blocks.
 --- @param y number Center y in blocks.
 --- @param z number Center z in blocks.
@@ -397,6 +409,7 @@ function worldRenderer.renderEllipseFilled(x, y, z, rx, ry, yaw, pitch, roll, re
 function worldRenderer.renderNgon(x, y, z, radius, sides, yaw, pitch, roll, red, green, blue, alpha, lineWidth, throughWalls) end
 
 --- Fills a regular polygon.
+--- Each WorldDrawPoint accepts a vector3d, {x = 10, y = 65, z = 20} or {10, 65, 20} in blocks.
 --- @param x number Center x in blocks.
 --- @param y number Center y in blocks.
 --- @param z number Center z in blocks.
