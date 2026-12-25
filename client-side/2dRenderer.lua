@@ -23,92 +23,6 @@ function twoRenderer.getTextWidth(text) end
 --- @param x number
 --- @param y number
 --- @param text string
---- @param red number
---- @param green number
---- @param blue number
---- @param alpha number
---- @param shadow boolean
---- @param scale number
---- @return boolean
-function twoRenderer.renderText(x, y, text, red, green, blue, alpha, shadow, scale) end
-
---- @param path string
---- @param x number
---- @param y number
---- @param width number
---- @param height number
---- @param u number
---- @param v number
---- @param regionWidth number
---- @param regionHeight number
---- @return boolean
-function twoRenderer.renderImage(path, x, y, width, height, u, v, regionWidth, regionHeight) end
-
---- @param x number
---- @param y number
---- @param width number
---- @param height number
---- @param red number
---- @param green number
---- @param blue number
---- @param alpha number
---- @return boolean
-function twoRenderer.renderRect(x, y, width, height, red, green, blue, alpha) end
-
---- @param x1 number
---- @param y1 number
---- @param x2 number
---- @param y2 number
---- @param red number
---- @param green number
---- @param blue number
---- @param alpha number
---- @param thickness number
---- @return boolean
-function twoRenderer.renderLine(x1, y1, x2, y2, red, green, blue, alpha, thickness) end
-
---- @param points table
---- @param red number
---- @param green number
---- @param blue number
---- @param alpha number
---- @return boolean
-function twoRenderer.renderPolygon(points, red, green, blue, alpha) end
-
---- @param x number
---- @param y number
---- @param itemStack item
---- @param scale number
---- @return boolean
-function twoRenderer.renderItemStack(x, y, itemStack, scale) end
-
---- Draws a filled circle using scanlines. Alpha is 0-255.
---- @param x number Center x
---- @param y number Center y
---- @param radius number Radius in GUI-scaled pixels
---- @param red number
---- @param green number
---- @param blue number
---- @param alpha number
---- @return boolean
-function twoRenderer.renderCircle(x, y, radius, red, green, blue, alpha) end
-
---- Draws a filled ring sector using non-overlapping scanlines. Angles are radians.
---- @param x number Center x
---- @param y number Center y
---- @param outerRadius number
---- @param innerRadius number
---- @param startAngle number Start angle in radians
---- @param endAngle number End angle in radians
---- @param red number
---- @param green number
---- @param blue number
---- @param alpha number
---- @return boolean
-function twoRenderer.renderArc(x, y, outerRadius, innerRadius, startAngle, endAngle, red, green, blue, alpha) end
---- @param x number
---- @param y number
---- @param text string
 --- @param red number 0-255
 --- @param green number 0-255
 --- @param blue number 0-255
@@ -153,13 +67,10 @@ function twoRenderer.renderRect(x, y, width, height, red, green, blue, alpha) en
 --- @return boolean
 function twoRenderer.renderLine(x1, y1, x2, y2, red, green, blue, alpha, thickness) end
 
---- @param points table<number, table> @array of {x,y} points
---- @param red number
---- @param green number
---- @param blue number
---- @param alpha number
---- @return boolean
-function twoRenderer.renderPolygon(points, red, green, blue, alpha) end
+--- Draws a polygon using a single options table with named coordinates.
+--- @param options {points: {x: number, y: number}[], red?: number, green?: number, blue?: number, alpha?: number}
+--- @return boolean?
+function twoRenderer.renderPolygon(options) end
 
 --- @param x number
 --- @param y number
@@ -196,6 +107,7 @@ function twoRenderer.renderArc(x, y, outerRadius, innerRadius, startAngle, endAn
 --- @param x number
 --- @param y number
 --- @param outerRadius number
+--- @param innerRadius number
 --- @param red number
 --- @param green number
 --- @param blue number
@@ -228,26 +140,183 @@ function twoRenderer.renderSector(x, y, radius, startAngle, endAngle, red, green
 --- @return boolean
 function twoRenderer.renderArcStroke(x, y, outerRadius, thickness, startAngle, endAngle, red, green, blue, alpha) end
 
---- @param x1 number @or point/vector/table
---- @param y1 number
---- @param x2 number
---- @param y2 number
---- @param x3 number
---- @param y3 number
---- @param red number
---- @param green number
---- @param blue number
---- @param alpha number
---- @param width number?
---- @return boolean
-function twoRenderer.renderTriangle(x1, y1, x2, y2, x3, y3, red, green, blue, alpha, width) end
-function twoRenderer.renderTriangleFilled(x1, y1, x2, y2, x3, y3, red, green, blue, alpha) end
---- @param points table @array of points
+--- A vector, named coordinates or an indexed pair in x, y order.
+--- @alias ScreenDrawPoint vector3d|{x: number, y: number}|number[]
+
+--- Draws a connected path.
+--- @param points ScreenDrawPoint[] 2–1024 points in drawing order.
+--- @param red? integer 0–255, default 255.
+--- @param green? integer 0–255, default 255.
+--- @param blue? integer 0–255, default 255.
+--- @param alpha? integer 0–255, default 255. Zero is transparent.
+--- @param width? number Stroke width in pixels, clamped to 1–256. Defaults to 1.
+--- @param closed? boolean Connect the last point to the first. Defaults to false.
+--- @return boolean? true on submission, nil if rejected.
 function twoRenderer.renderPolyline(points, red, green, blue, alpha, width, closed) end
+
+--- Draws a triangle.
+--- @param x1 number Vertex 1 x in GUI pixels.
+--- @param y1 number Vertex 1 y in GUI pixels.
+--- @param x2 number Vertex 2 x in GUI pixels.
+--- @param y2 number Vertex 2 y in GUI pixels.
+--- @param x3 number Vertex 3 x in GUI pixels.
+--- @param y3 number Vertex 3 y in GUI pixels.
+--- @param red? integer 0–255, default 255.
+--- @param green? integer 0–255, default 255.
+--- @param blue? integer 0–255, default 255.
+--- @param alpha? integer 0–255, default 255. Zero is transparent.
+--- @param width? number Stroke width in pixels, clamped to 1–256. Defaults to 1.
+--- @overload fun(p1: ScreenDrawPoint, p2: ScreenDrawPoint, p3: ScreenDrawPoint, red?: integer, green?: integer, blue?: integer, alpha?: integer, width?: number): boolean?
+--- @return boolean? true on submission, nil if rejected.
+function twoRenderer.renderTriangle(x1, y1, x2, y2, x3, y3, red, green, blue, alpha, width) end
+
+--- Fills a triangle.
+--- @param x1 number Vertex 1 x in GUI pixels.
+--- @param y1 number Vertex 1 y in GUI pixels.
+--- @param x2 number Vertex 2 x in GUI pixels.
+--- @param y2 number Vertex 2 y in GUI pixels.
+--- @param x3 number Vertex 3 x in GUI pixels.
+--- @param y3 number Vertex 3 y in GUI pixels.
+--- @param red? integer 0–255, default 255.
+--- @param green? integer 0–255, default 255.
+--- @param blue? integer 0–255, default 255.
+--- @param alpha? integer 0–255, default 255. Zero is transparent.
+--- @overload fun(p1: ScreenDrawPoint, p2: ScreenDrawPoint, p3: ScreenDrawPoint, red?: integer, green?: integer, blue?: integer, alpha?: integer): boolean?
+--- @return boolean? true on submission, nil if rejected.
+function twoRenderer.renderTriangleFilled(x1, y1, x2, y2, x3, y3, red, green, blue, alpha) end
+
+--- Draws a quadrilateral.
+--- @param x1 number Vertex 1 x in GUI pixels.
+--- @param y1 number Vertex 1 y in GUI pixels.
+--- @param x2 number Vertex 2 x in GUI pixels.
+--- @param y2 number Vertex 2 y in GUI pixels.
+--- @param x3 number Vertex 3 x in GUI pixels.
+--- @param y3 number Vertex 3 y in GUI pixels.
+--- @param x4 number Vertex 4 x in GUI pixels.
+--- @param y4 number Vertex 4 y in GUI pixels.
+--- @param red? integer 0–255, default 255.
+--- @param green? integer 0–255, default 255.
+--- @param blue? integer 0–255, default 255.
+--- @param alpha? integer 0–255, default 255. Zero is transparent.
+--- @param width? number Stroke width in pixels, clamped to 1–256. Defaults to 1.
+--- @overload fun(p1: ScreenDrawPoint, p2: ScreenDrawPoint, p3: ScreenDrawPoint, p4: ScreenDrawPoint, red?: integer, green?: integer, blue?: integer, alpha?: integer, width?: number): boolean?
+--- @return boolean? true on submission, nil if rejected.
+function twoRenderer.renderQuad(x1, y1, x2, y2, x3, y3, x4, y4, red, green, blue, alpha, width) end
+
+--- Fills a quadrilateral.
+--- @param x1 number Vertex 1 x in GUI pixels.
+--- @param y1 number Vertex 1 y in GUI pixels.
+--- @param x2 number Vertex 2 x in GUI pixels.
+--- @param y2 number Vertex 2 y in GUI pixels.
+--- @param x3 number Vertex 3 x in GUI pixels.
+--- @param y3 number Vertex 3 y in GUI pixels.
+--- @param x4 number Vertex 4 x in GUI pixels.
+--- @param y4 number Vertex 4 y in GUI pixels.
+--- @param red? integer 0–255, default 255.
+--- @param green? integer 0–255, default 255.
+--- @param blue? integer 0–255, default 255.
+--- @param alpha? integer 0–255, default 255. Zero is transparent.
+--- @overload fun(p1: ScreenDrawPoint, p2: ScreenDrawPoint, p3: ScreenDrawPoint, p4: ScreenDrawPoint, red?: integer, green?: integer, blue?: integer, alpha?: integer): boolean?
+--- @return boolean? true on submission, nil if rejected.
+function twoRenderer.renderQuadFilled(x1, y1, x2, y2, x3, y3, x4, y4, red, green, blue, alpha) end
+
+--- Fills a convex polygon.
+--- @param points ScreenDrawPoint[] 3–1024 vertices in perimeter order.
+--- @param red? integer 0–255, default 255.
+--- @param green? integer 0–255, default 255.
+--- @param blue? integer 0–255, default 255.
+--- @param alpha? integer 0–255, default 255. Zero is transparent.
+--- @return boolean? true on submission, nil if rejected.
 function twoRenderer.renderConvexPolyFilled(points, red, green, blue, alpha) end
+
+--- Draws a quadratic Bézier curve.
+--- @param x1 number Start x in GUI pixels.
+--- @param y1 number Start y in GUI pixels.
+--- @param x2 number Control point 1 x in GUI pixels.
+--- @param y2 number Control point 1 y in GUI pixels.
+--- @param x3 number End x in GUI pixels.
+--- @param y3 number End y in GUI pixels.
+--- @param red? integer 0–255, default 255.
+--- @param green? integer 0–255, default 255.
+--- @param blue? integer 0–255, default 255.
+--- @param alpha? integer 0–255, default 255. Zero is transparent.
+--- @param width? number Stroke width in pixels, clamped to 1–256. Defaults to 1.
+--- @overload fun(p1: ScreenDrawPoint, p2: ScreenDrawPoint, p3: ScreenDrawPoint, red?: integer, green?: integer, blue?: integer, alpha?: integer, width?: number): boolean?
+--- @return boolean? true on submission, nil if rejected.
 function twoRenderer.renderBezierQuadratic(x1, y1, x2, y2, x3, y3, red, green, blue, alpha, width) end
+
+--- Draws a cubic Bézier curve.
+--- @param x1 number Start x in GUI pixels.
+--- @param y1 number Start y in GUI pixels.
+--- @param x2 number Control point 1 x in GUI pixels.
+--- @param y2 number Control point 1 y in GUI pixels.
+--- @param x3 number Control point 2 x in GUI pixels.
+--- @param y3 number Control point 2 y in GUI pixels.
+--- @param x4 number End x in GUI pixels.
+--- @param y4 number End y in GUI pixels.
+--- @param red? integer 0–255, default 255.
+--- @param green? integer 0–255, default 255.
+--- @param blue? integer 0–255, default 255.
+--- @param alpha? integer 0–255, default 255. Zero is transparent.
+--- @param width? number Stroke width in pixels, clamped to 1–256. Defaults to 1.
+--- @overload fun(p1: ScreenDrawPoint, p2: ScreenDrawPoint, p3: ScreenDrawPoint, p4: ScreenDrawPoint, red?: integer, green?: integer, blue?: integer, alpha?: integer, width?: number): boolean?
+--- @return boolean? true on submission, nil if rejected.
 function twoRenderer.renderBezierCubic(x1, y1, x2, y2, x3, y3, x4, y4, red, green, blue, alpha, width) end
+
+--- Draws an ellipse.
+--- @param cx number Center x in GUI pixels.
+--- @param cy number Center y in GUI pixels.
+--- @param rx number Positive local X radius.
+--- @param ry number Positive local Y radius.
+--- @param rotationDegrees? number Degrees, default 0.
+--- @param red? integer 0–255, default 255.
+--- @param green? integer 0–255, default 255.
+--- @param blue? integer 0–255, default 255.
+--- @param alpha? integer 0–255, default 255. Zero is transparent.
+--- @param width? number Stroke width in pixels, clamped to 1–256. Defaults to 1.
+--- @overload fun(center: ScreenDrawPoint, rx: number, ry: number, rotationDegrees?: number, red?: integer, green?: integer, blue?: integer, alpha?: integer, width?: number): boolean?
+--- @return boolean? true on submission, nil if rejected.
 function twoRenderer.renderEllipse(cx, cy, rx, ry, rotationDegrees, red, green, blue, alpha, width) end
+
+--- Fills an ellipse.
+--- @param cx number Center x in GUI pixels.
+--- @param cy number Center y in GUI pixels.
+--- @param rx number Positive local X radius.
+--- @param ry number Positive local Y radius.
+--- @param rotationDegrees? number Degrees, default 0.
+--- @param red? integer 0–255, default 255.
+--- @param green? integer 0–255, default 255.
+--- @param blue? integer 0–255, default 255.
+--- @param alpha? integer 0–255, default 255. Zero is transparent.
+--- @overload fun(center: ScreenDrawPoint, rx: number, ry: number, rotationDegrees?: number, red?: integer, green?: integer, blue?: integer, alpha?: integer): boolean?
+--- @return boolean? true on submission, nil if rejected.
 function twoRenderer.renderEllipseFilled(cx, cy, rx, ry, rotationDegrees, red, green, blue, alpha) end
+
+--- Draws a regular polygon.
+--- @param cx number Center x in GUI pixels.
+--- @param cy number Center y in GUI pixels.
+--- @param radius number Positive distance from center to a vertex.
+--- @param sides integer Side count, clamped to 3–512.
+--- @param rotationDegrees? number Degrees, default 0.
+--- @param red? integer 0–255, default 255.
+--- @param green? integer 0–255, default 255.
+--- @param blue? integer 0–255, default 255.
+--- @param alpha? integer 0–255, default 255. Zero is transparent.
+--- @param width? number Stroke width in pixels, clamped to 1–256. Defaults to 1.
+--- @overload fun(center: ScreenDrawPoint, radius: number, sides: integer, rotationDegrees?: number, red?: integer, green?: integer, blue?: integer, alpha?: integer, width?: number): boolean?
+--- @return boolean? true on submission, nil if rejected.
 function twoRenderer.renderNgon(cx, cy, radius, sides, rotationDegrees, red, green, blue, alpha, width) end
+
+--- Fills a regular polygon.
+--- @param cx number Center x in GUI pixels.
+--- @param cy number Center y in GUI pixels.
+--- @param radius number Positive distance from center to a vertex.
+--- @param sides integer Side count, clamped to 3–512.
+--- @param rotationDegrees? number Degrees, default 0.
+--- @param red? integer 0–255, default 255.
+--- @param green? integer 0–255, default 255.
+--- @param blue? integer 0–255, default 255.
+--- @param alpha? integer 0–255, default 255. Zero is transparent.
+--- @overload fun(center: ScreenDrawPoint, radius: number, sides: integer, rotationDegrees?: number, red?: integer, green?: integer, blue?: integer, alpha?: integer): boolean?
+--- @return boolean? true on submission, nil if rejected.
 function twoRenderer.renderNgonFilled(cx, cy, radius, sides, rotationDegrees, red, green, blue, alpha) end

@@ -48,7 +48,7 @@ function worldRenderer.renderOutline(box, red, green, blue, alpha, lineWidth, th
 --- @param alpha number 0-255
 --- @param throughWalls boolean
 --- @return boolean
---- @overload fun(pos: vector3d, radius: number, segments: number, red: number, green: number, blue: number, alpha: number, throughWalls: boolean): boolean
+--- @overload fun(pos: vector3d, radius: number, segments: number, thickness: number, red: number, green: number, blue: number, alpha: number, throughWalls: boolean): boolean
 function worldRenderer.renderOutlineCircle(x, y, z, radius, segments, thickness, red, green, blue, alpha, throughWalls) end
 
 --- @param x number
@@ -63,7 +63,7 @@ function worldRenderer.renderOutlineCircle(x, y, z, radius, segments, thickness,
 --- @param alpha number 0-255
 --- @param throughWalls boolean
 --- @return boolean
---- @overload fun(pos: vector3d, radius: number, height: number, red: number, green: number, blue: number, alpha: number, throughWalls: boolean): boolean
+--- @overload fun(pos: vector3d, radius: number, height: number, segments: number, red: number, green: number, blue: number, alpha: number, throughWalls: boolean): boolean
 function worldRenderer.renderCylinder(x, y, z, radius, height, segments, red, green, blue, alpha, throughWalls) end
 
 --- @param x number
@@ -81,25 +81,12 @@ function worldRenderer.renderCylinder(x, y, z, radius, height, segments, red, gr
 --- @overload fun(pos: vector3d, radius: number, segments: number, rings: number, red: number, green: number, blue: number, alpha: number, throughWalls: boolean): boolean
 function worldRenderer.renderSphere(x, y, z, radius, segments, rings, red, green, blue, alpha, throughWalls) end
 
---- @param x number
---- @param y number
---- @param z number
---- @param text string
---- @param scale number
---- @param red number 0-255
---- @param green number 0-255
---- @param blue number 0-255
---- @param throughWalls boolean?
---- @return boolean
---- @overload fun(pos: vector3d, text: string, scale: number, red: number, green: number, blue: number, alpha: number, throughWalls: boolean): boolean
-function worldRenderer.renderText(x, y, z, text, scale, red, green, blue, throughWalls) end
-
 --- @param points table
 --- @param red number 0-255
 --- @param green number 0-255
 --- @param blue number 0-255
 --- @param alpha number 0-255
---- @param lineWidth number
+--- @param lineWidth? number Screen width in pixels. Defaults to 1.
 --- @param throughWalls boolean
 --- @return boolean
 function worldRenderer.renderLinesFromPoints(points, red, green, blue, alpha, lineWidth, throughWalls) end
@@ -111,51 +98,10 @@ function worldRenderer.renderLinesFromPoints(points, red, green, blue, alpha, li
 --- @param green number 0-255
 --- @param blue number 0-255
 --- @param alpha number 0-255
---- @param lineWidth number
+--- @param lineWidth? number Screen width in pixels. Defaults to 1.
 --- @return boolean
 --- @overload fun(pos: vector3d, red: number, green: number, blue: number, alpha: number, lineWidth: number): boolean
 function worldRenderer.renderLineFromCursor(x, y, z, red, green, blue, alpha, lineWidth) end
-
---- @param path string
---- @param x number
---- @param y number
---- @param z number
---- @param width number
---- @param height number
---- @param regionWidth number
---- @param regionHeight number
---- @param offsetX number
---- @param offsetY number
---- @param offsetZ number
---- @param red number 0-255
---- @param green number 0-255
---- @param blue number 0-255
---- @param alpha number 0-255
---- @param throughWalls boolean
---- @return boolean
---- @overload fun(path: string, pos: vector3d, width: number, height: number, regionWidth: number, regionHeight: number, offsetX: number, offsetY: number, offsetZ:number, red: number, green: number, blue: number, alpha: number, throughWalls: boolean): boolean
-function worldRenderer.renderImage(path, x, y, z, width, height, regionWidth, regionHeight, offsetX, offsetY, offsetZ,
-                                   red, green, blue, alpha, throughWalls)
-end
-
---- @param x number
---- @param y number
---- @param z number
---- @param red number 0-255
---- @param green number 0-255
---- @param blue number 0-255
---- @return boolean
---- @overload fun(pos: vector3d, red: number, green: number, blue: number, alpha: number): boolean
-function worldRenderer.renderBeaconBeam(x, y, z, red, green, blue) end
-
---- @param points table
---- @param red number
---- @param green number 0-255
---- @param blue number 0-255
---- @param alpha number 0-255
---- @param throughWalls boolean
---- @return boolean
-function worldRenderer.renderQuad(points, red, green, blue, alpha, throughWalls) end
 
 --- @param x number
 --- @param y number
@@ -169,15 +115,6 @@ function worldRenderer.renderHologramBlock(x, y, z, id) end
 --- @param x number
 --- @param y number
 --- @param z number
---- @param id number
---- @return boolean
---- @overload fun(pos: vector3d, id: number): boolean
---- @overload fun(pos: vector3d, blockstate: block): boolean
-function worldRenderer.renderBlock(x, y, z, id) end
-
---- @param x number @or vector3d
---- @param y number|string|item
---- @param z number?
 --- @param item item|string @LuaItemStack, ItemStack, or item registry id
 --- @param scale number?
 --- @param spinDegreesPerSecond number?
@@ -185,12 +122,13 @@ function worldRenderer.renderBlock(x, y, z, id) end
 --- @param yaw number? @degrees
 --- @param pitch number? @degrees
 --- @param roll number? @degrees
---- @return boolean
+--- @overload fun(pos: vector3d, item: item|string, scale?: number, spinDegreesPerSecond?: number, bob?: number, yaw?: number, pitch?: number, roll?: number): boolean?
+--- @return boolean?
 function worldRenderer.renderItemStack(x, y, z, item, scale, spinDegreesPerSecond, bob, yaw, pitch, roll) end
 
---- @param x number @or vector3d
---- @param y number|string
---- @param z number?
+--- @param x number
+--- @param y number
+--- @param z number
 --- @param text string
 --- @param scale number?
 --- @param red number?
@@ -200,13 +138,14 @@ function worldRenderer.renderItemStack(x, y, z, item, scale, spinDegreesPerSecon
 --- @param yaw number? @degrees
 --- @param pitch number? @degrees
 --- @param roll number? @degrees
---- @return boolean
+--- @overload fun(pos: vector3d, text: string, scale?: number, red?: number, green?: number, blue?: number, throughWalls?: boolean, yaw?: number, pitch?: number, roll?: number): boolean?
+--- @return boolean?
 function worldRenderer.renderText(x, y, z, text, scale, red, green, blue, throughWalls, yaw, pitch, roll) end
 
 --- @param path string
---- @param x number @or vector3d
+--- @param x number
 --- @param y number
---- @param z number?
+--- @param z number
 --- @param width number
 --- @param height number
 --- @param regionWidth number?
@@ -222,27 +161,259 @@ function worldRenderer.renderText(x, y, z, text, scale, red, green, blue, throug
 --- @param yaw number? @degrees
 --- @param pitch number? @degrees
 --- @param roll number? @degrees
---- @return boolean
+--- @overload fun(path: string, pos: vector3d, width: number, height: number, regionWidth?: number, regionHeight?: number, offsetX?: number, offsetY?: number, offsetZ?: number, red?: number, green?: number, blue?: number, alpha?: number, throughWalls?: boolean, yaw?: number, pitch?: number, roll?: number): boolean?
+--- @return boolean?
 function worldRenderer.renderImage(path, x, y, z, width, height, regionWidth, regionHeight, offsetX, offsetY, offsetZ, red, green, blue, alpha, throughWalls, yaw, pitch, roll) end
 
---- @param points table @array of vector3d or {x,y,z} or {x,y,z} numeric triples
---- @param red number
---- @param green number
---- @param blue number
---- @param alpha number
---- @param lineWidth number?
---- @param throughWalls boolean?
---- @return boolean
-function worldRenderer.renderLinesFromPoints(points, red, green, blue, alpha, lineWidth, throughWalls) end
-function worldRenderer.renderLine(x1, y1, z1, x2, y2, z2, red, green, blue, alpha, width, throughWalls) end
-function worldRenderer.renderTriangle(x1, y1, z1, x2, y2, z2, x3, y3, z3, red, green, blue, alpha, width, throughWalls) end
+--- A vector, named coordinates or an indexed triple in x, y, z order.
+--- @alias WorldDrawPoint vector3d|{x: number, y: number, z: number}|number[]
+
+--- Draws a straight segment.
+--- @param x1 number Vertex 1 x in blocks.
+--- @param y1 number Vertex 1 y in blocks.
+--- @param z1 number Vertex 1 z in blocks.
+--- @param x2 number Vertex 2 x in blocks.
+--- @param y2 number Vertex 2 y in blocks.
+--- @param z2 number Vertex 2 z in blocks.
+--- @param red? integer 0–255, default 255.
+--- @param green? integer 0–255, default 255.
+--- @param blue? integer 0–255, default 255.
+--- @param alpha? integer 0–255, default 255. Zero is transparent.
+--- @param lineWidth? number Stroke width in pixels, clamped to 1–256. Defaults to 1.
+--- @param throughWalls? boolean Show through solid blocks. Defaults to true.
+--- @overload fun(p1: WorldDrawPoint, p2: WorldDrawPoint, red?: integer, green?: integer, blue?: integer, alpha?: integer, lineWidth?: number, throughWalls?: boolean): boolean?
+--- @return boolean? true on submission, nil if rejected.
+function worldRenderer.renderLine(x1, y1, z1, x2, y2, z2, red, green, blue, alpha, lineWidth, throughWalls) end
+
+--- Draws a connected path.
+--- @param points WorldDrawPoint[] 2–1024 points in drawing order.
+--- @param red? integer 0–255, default 255.
+--- @param green? integer 0–255, default 255.
+--- @param blue? integer 0–255, default 255.
+--- @param alpha? integer 0–255, default 255. Zero is transparent.
+--- @param lineWidth? number Stroke width in pixels, clamped to 1–256. Defaults to 1.
+--- @param throughWalls? boolean Show through solid blocks. Defaults to true.
+--- @param closed? boolean Connect the last point to the first. Defaults to false.
+--- @return boolean? true on submission, nil if rejected.
+function worldRenderer.renderPolyline(points, red, green, blue, alpha, lineWidth, throughWalls, closed) end
+
+--- Draws a triangle.
+--- @param x1 number Vertex 1 x in blocks.
+--- @param y1 number Vertex 1 y in blocks.
+--- @param z1 number Vertex 1 z in blocks.
+--- @param x2 number Vertex 2 x in blocks.
+--- @param y2 number Vertex 2 y in blocks.
+--- @param z2 number Vertex 2 z in blocks.
+--- @param x3 number Vertex 3 x in blocks.
+--- @param y3 number Vertex 3 y in blocks.
+--- @param z3 number Vertex 3 z in blocks.
+--- @param red? integer 0–255, default 255.
+--- @param green? integer 0–255, default 255.
+--- @param blue? integer 0–255, default 255.
+--- @param alpha? integer 0–255, default 255. Zero is transparent.
+--- @param lineWidth? number Stroke width in pixels, clamped to 1–256. Defaults to 1.
+--- @param throughWalls? boolean Show through solid blocks. Defaults to true.
+--- @overload fun(p1: WorldDrawPoint, p2: WorldDrawPoint, p3: WorldDrawPoint, red?: integer, green?: integer, blue?: integer, alpha?: integer, lineWidth?: number, throughWalls?: boolean): boolean?
+--- @return boolean? true on submission, nil if rejected.
+function worldRenderer.renderTriangle(x1, y1, z1, x2, y2, z2, x3, y3, z3, red, green, blue, alpha, lineWidth, throughWalls) end
+
+--- Fills a triangle.
+--- @param x1 number Vertex 1 x in blocks.
+--- @param y1 number Vertex 1 y in blocks.
+--- @param z1 number Vertex 1 z in blocks.
+--- @param x2 number Vertex 2 x in blocks.
+--- @param y2 number Vertex 2 y in blocks.
+--- @param z2 number Vertex 2 z in blocks.
+--- @param x3 number Vertex 3 x in blocks.
+--- @param y3 number Vertex 3 y in blocks.
+--- @param z3 number Vertex 3 z in blocks.
+--- @param red? integer 0–255, default 255.
+--- @param green? integer 0–255, default 255.
+--- @param blue? integer 0–255, default 255.
+--- @param alpha? integer 0–255, default 255. Zero is transparent.
+--- @param throughWalls? boolean Show through solid blocks. Defaults to true.
+--- @overload fun(p1: WorldDrawPoint, p2: WorldDrawPoint, p3: WorldDrawPoint, red?: integer, green?: integer, blue?: integer, alpha?: integer, throughWalls?: boolean): boolean?
+--- @return boolean? true on submission, nil if rejected.
 function worldRenderer.renderTriangleFilled(x1, y1, z1, x2, y2, z2, x3, y3, z3, red, green, blue, alpha, throughWalls) end
-function worldRenderer.renderQuad(points, red, green, blue, alpha, throughWalls) end
-function worldRenderer.renderOutlineQuad(x1, y1, z1, x2, y2, z2, x3, y3, z3, x4, y4, z4, red, green, blue, alpha, width, throughWalls) end
-function worldRenderer.renderPolyline(points, red, green, blue, alpha, width, throughWalls, closed) end
-function worldRenderer.renderBezierQuadratic(x1, y1, z1, x2, y2, z2, x3, y3, z3, red, green, blue, alpha, width, throughWalls) end
-function worldRenderer.renderBezierCubic(x1, y1, z1, x2, y2, z2, x3, y3, z3, x4, y4, z4, red, green, blue, alpha, width, throughWalls) end
-function worldRenderer.renderEllipse(x, y, z, rx, ry, yaw, pitch, roll, red, green, blue, alpha, width, throughWalls) end
+
+--- Draws a quadrilateral.
+--- @param x1 number Vertex 1 x in blocks.
+--- @param y1 number Vertex 1 y in blocks.
+--- @param z1 number Vertex 1 z in blocks.
+--- @param x2 number Vertex 2 x in blocks.
+--- @param y2 number Vertex 2 y in blocks.
+--- @param z2 number Vertex 2 z in blocks.
+--- @param x3 number Vertex 3 x in blocks.
+--- @param y3 number Vertex 3 y in blocks.
+--- @param z3 number Vertex 3 z in blocks.
+--- @param x4 number Vertex 4 x in blocks.
+--- @param y4 number Vertex 4 y in blocks.
+--- @param z4 number Vertex 4 z in blocks.
+--- @param red? integer 0–255, default 255.
+--- @param green? integer 0–255, default 255.
+--- @param blue? integer 0–255, default 255.
+--- @param alpha? integer 0–255, default 255. Zero is transparent.
+--- @param lineWidth? number Stroke width in pixels, clamped to 1–256. Defaults to 1.
+--- @param throughWalls? boolean Show through solid blocks. Defaults to true.
+--- @overload fun(p1: WorldDrawPoint, p2: WorldDrawPoint, p3: WorldDrawPoint, p4: WorldDrawPoint, red?: integer, green?: integer, blue?: integer, alpha?: integer, lineWidth?: number, throughWalls?: boolean): boolean?
+--- @return boolean? true on submission, nil if rejected.
+function worldRenderer.renderOutlineQuad(x1, y1, z1, x2, y2, z2, x3, y3, z3, x4, y4, z4, red, green, blue, alpha, lineWidth, throughWalls) end
+
+--- Fills a quadrilateral.
+--- @param x1 number Vertex 1 x in blocks.
+--- @param y1 number Vertex 1 y in blocks.
+--- @param z1 number Vertex 1 z in blocks.
+--- @param x2 number Vertex 2 x in blocks.
+--- @param y2 number Vertex 2 y in blocks.
+--- @param z2 number Vertex 2 z in blocks.
+--- @param x3 number Vertex 3 x in blocks.
+--- @param y3 number Vertex 3 y in blocks.
+--- @param z3 number Vertex 3 z in blocks.
+--- @param x4 number Vertex 4 x in blocks.
+--- @param y4 number Vertex 4 y in blocks.
+--- @param z4 number Vertex 4 z in blocks.
+--- @param red? integer 0–255, default 255.
+--- @param green? integer 0–255, default 255.
+--- @param blue? integer 0–255, default 255.
+--- @param alpha? integer 0–255, default 255. Zero is transparent.
+--- @param throughWalls? boolean Show through solid blocks. Defaults to true.
+--- @overload fun(p1: WorldDrawPoint, p2: WorldDrawPoint, p3: WorldDrawPoint, p4: WorldDrawPoint, red?: integer, green?: integer, blue?: integer, alpha?: integer, throughWalls?: boolean): boolean?
+--- @return boolean? true on submission, nil if rejected.
+function worldRenderer.renderQuadFilled(x1, y1, z1, x2, y2, z2, x3, y3, z3, x4, y4, z4, red, green, blue, alpha, throughWalls) end
+
+--- Fills a convex polygon.
+--- @param points WorldDrawPoint[] 3–1024 vertices in perimeter order.
+--- @param red? integer 0–255, default 255.
+--- @param green? integer 0–255, default 255.
+--- @param blue? integer 0–255, default 255.
+--- @param alpha? integer 0–255, default 255. Zero is transparent.
+--- @param throughWalls? boolean Show through solid blocks. Defaults to true.
+--- @return boolean? true on submission, nil if rejected.
+function worldRenderer.renderConvexPolyFilled(points, red, green, blue, alpha, throughWalls) end
+
+--- Draws a quadratic Bézier curve.
+--- @param x1 number Start x in blocks.
+--- @param y1 number Start y in blocks.
+--- @param z1 number Start z in blocks.
+--- @param x2 number Control point 1 x in blocks.
+--- @param y2 number Control point 1 y in blocks.
+--- @param z2 number Control point 1 z in blocks.
+--- @param x3 number End x in blocks.
+--- @param y3 number End y in blocks.
+--- @param z3 number End z in blocks.
+--- @param red? integer 0–255, default 255.
+--- @param green? integer 0–255, default 255.
+--- @param blue? integer 0–255, default 255.
+--- @param alpha? integer 0–255, default 255. Zero is transparent.
+--- @param lineWidth? number Stroke width in pixels, clamped to 1–256. Defaults to 1.
+--- @param throughWalls? boolean Show through solid blocks. Defaults to true.
+--- @overload fun(p1: WorldDrawPoint, p2: WorldDrawPoint, p3: WorldDrawPoint, red?: integer, green?: integer, blue?: integer, alpha?: integer, lineWidth?: number, throughWalls?: boolean): boolean?
+--- @return boolean? true on submission, nil if rejected.
+function worldRenderer.renderBezierQuadratic(x1, y1, z1, x2, y2, z2, x3, y3, z3, red, green, blue, alpha, lineWidth, throughWalls) end
+
+--- Draws a cubic Bézier curve.
+--- @param x1 number Start x in blocks.
+--- @param y1 number Start y in blocks.
+--- @param z1 number Start z in blocks.
+--- @param x2 number Control point 1 x in blocks.
+--- @param y2 number Control point 1 y in blocks.
+--- @param z2 number Control point 1 z in blocks.
+--- @param x3 number Control point 2 x in blocks.
+--- @param y3 number Control point 2 y in blocks.
+--- @param z3 number Control point 2 z in blocks.
+--- @param x4 number End x in blocks.
+--- @param y4 number End y in blocks.
+--- @param z4 number End z in blocks.
+--- @param red? integer 0–255, default 255.
+--- @param green? integer 0–255, default 255.
+--- @param blue? integer 0–255, default 255.
+--- @param alpha? integer 0–255, default 255. Zero is transparent.
+--- @param lineWidth? number Stroke width in pixels, clamped to 1–256. Defaults to 1.
+--- @param throughWalls? boolean Show through solid blocks. Defaults to true.
+--- @overload fun(p1: WorldDrawPoint, p2: WorldDrawPoint, p3: WorldDrawPoint, p4: WorldDrawPoint, red?: integer, green?: integer, blue?: integer, alpha?: integer, lineWidth?: number, throughWalls?: boolean): boolean?
+--- @return boolean? true on submission, nil if rejected.
+function worldRenderer.renderBezierCubic(x1, y1, z1, x2, y2, z2, x3, y3, z3, x4, y4, z4, red, green, blue, alpha, lineWidth, throughWalls) end
+
+--- Draws an ellipse.
+--- @param x number Center x in blocks.
+--- @param y number Center y in blocks.
+--- @param z number Center z in blocks.
+--- @param rx number Positive local X radius.
+--- @param ry number Positive local Y radius.
+--- @param yaw? number Degrees, default 0.
+--- @param pitch? number Degrees, default 0. Use 90 for a horizontal shape.
+--- @param roll? number Degrees, default 0.
+--- @param red? integer 0–255, default 255.
+--- @param green? integer 0–255, default 255.
+--- @param blue? integer 0–255, default 255.
+--- @param alpha? integer 0–255, default 255. Zero is transparent.
+--- @param lineWidth? number Stroke width in pixels, clamped to 1–256. Defaults to 1.
+--- @param throughWalls? boolean Show through solid blocks. Defaults to true.
+--- @overload fun(center: WorldDrawPoint, rx: number, ry: number, yaw?: number, pitch?: number, roll?: number, red?: integer, green?: integer, blue?: integer, alpha?: integer, lineWidth?: number, throughWalls?: boolean): boolean?
+--- @return boolean? true on submission, nil if rejected.
+function worldRenderer.renderEllipse(x, y, z, rx, ry, yaw, pitch, roll, red, green, blue, alpha, lineWidth, throughWalls) end
+
+--- Fills an ellipse.
+--- @param x number Center x in blocks.
+--- @param y number Center y in blocks.
+--- @param z number Center z in blocks.
+--- @param rx number Positive local X radius.
+--- @param ry number Positive local Y radius.
+--- @param yaw? number Degrees, default 0.
+--- @param pitch? number Degrees, default 0. Use 90 for a horizontal shape.
+--- @param roll? number Degrees, default 0.
+--- @param red? integer 0–255, default 255.
+--- @param green? integer 0–255, default 255.
+--- @param blue? integer 0–255, default 255.
+--- @param alpha? integer 0–255, default 255. Zero is transparent.
+--- @param throughWalls? boolean Show through solid blocks. Defaults to true.
+--- @overload fun(center: WorldDrawPoint, rx: number, ry: number, yaw?: number, pitch?: number, roll?: number, red?: integer, green?: integer, blue?: integer, alpha?: integer, throughWalls?: boolean): boolean?
+--- @return boolean? true on submission, nil if rejected.
 function worldRenderer.renderEllipseFilled(x, y, z, rx, ry, yaw, pitch, roll, red, green, blue, alpha, throughWalls) end
-function worldRenderer.renderNgon(x, y, z, radius, sides, yaw, pitch, roll, red, green, blue, alpha, width, throughWalls) end
+
+--- Draws a regular polygon.
+--- @param x number Center x in blocks.
+--- @param y number Center y in blocks.
+--- @param z number Center z in blocks.
+--- @param radius number Positive distance from center to a vertex.
+--- @param sides integer Side count, clamped to 3–512.
+--- @param yaw? number Degrees, default 0.
+--- @param pitch? number Degrees, default 0. Use 90 for a horizontal shape.
+--- @param roll? number Degrees, default 0.
+--- @param red? integer 0–255, default 255.
+--- @param green? integer 0–255, default 255.
+--- @param blue? integer 0–255, default 255.
+--- @param alpha? integer 0–255, default 255. Zero is transparent.
+--- @param lineWidth? number Stroke width in pixels, clamped to 1–256. Defaults to 1.
+--- @param throughWalls? boolean Show through solid blocks. Defaults to true.
+--- @overload fun(center: WorldDrawPoint, radius: number, sides: integer, yaw?: number, pitch?: number, roll?: number, red?: integer, green?: integer, blue?: integer, alpha?: integer, lineWidth?: number, throughWalls?: boolean): boolean?
+--- @return boolean? true on submission, nil if rejected.
+function worldRenderer.renderNgon(x, y, z, radius, sides, yaw, pitch, roll, red, green, blue, alpha, lineWidth, throughWalls) end
+
+--- Fills a regular polygon.
+--- @param x number Center x in blocks.
+--- @param y number Center y in blocks.
+--- @param z number Center z in blocks.
+--- @param radius number Positive distance from center to a vertex.
+--- @param sides integer Side count, clamped to 3–512.
+--- @param yaw? number Degrees, default 0.
+--- @param pitch? number Degrees, default 0. Use 90 for a horizontal shape.
+--- @param roll? number Degrees, default 0.
+--- @param red? integer 0–255, default 255.
+--- @param green? integer 0–255, default 255.
+--- @param blue? integer 0–255, default 255.
+--- @param alpha? integer 0–255, default 255. Zero is transparent.
+--- @param throughWalls? boolean Show through solid blocks. Defaults to true.
+--- @overload fun(center: WorldDrawPoint, radius: number, sides: integer, yaw?: number, pitch?: number, roll?: number, red?: integer, green?: integer, blue?: integer, alpha?: integer, throughWalls?: boolean): boolean?
+--- @return boolean? true on submission, nil if rejected.
 function worldRenderer.renderNgonFilled(x, y, z, radius, sides, yaw, pitch, roll, red, green, blue, alpha, throughWalls) end
+
+--- Fills a quadrilateral from one array of four vectors or named coordinate tables.
+--- @param points (vector3d|{x: number, y: number, z: number})[] Four vertices in perimeter order.
+--- @param red? integer 0–255, default 0.
+--- @param green? integer 0–255, default 0.
+--- @param blue? integer 0–255, default 0.
+--- @param alpha? integer 0–255, default 0. Supply a positive value for a visible face.
+--- @param throughWalls? boolean Defaults to false.
+--- @return boolean?
+function worldRenderer.renderQuad(points, red, green, blue, alpha, throughWalls) end
