@@ -36,10 +36,13 @@
 --- @field uuid string Item uuid on Hypixel SkyBlock
 --- @field map map? Data for working with the “Map” subject
 --- @field lore string[] Item lore (writable via table of strings)
---- @field enchantments enchantments[] Item enchantments
---- @field hypixel_enchantments enchantments[] Hypixel SkyBlock Item enchantments
+--- @field enchantments enchantments[] (writable) Item enchantments
+--- @field hypixel_enchantments enchantments[] (writable) Hypixel SkyBlock Item enchantments
 --- @field profile item_profile? Player head profile (readable and writable)
---- @field nbt string Item nbt
+--- @field nbt string (writable, SNBT, item ID must match) Item nbt
+--- @field model_id string? (writable) String custom model selector used by resource packs
+--- @field custom_model_data number? (writable) Numeric custom model selector used by resource packs
+--- @field item_model string? (writable) Direct item model identifier
 --- @field is_sword boolean Check if Item is sword
 --- @field is_pickaxe boolean Check if Item is pickaxe
 --- @field is_axe boolean Check if Item is axe
