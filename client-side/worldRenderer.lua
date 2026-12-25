@@ -174,3 +174,75 @@ function worldRenderer.renderHologramBlock(x, y, z, id) end
 --- @overload fun(pos: vector3d, id: number): boolean
 --- @overload fun(pos: vector3d, blockstate: block): boolean
 function worldRenderer.renderBlock(x, y, z, id) end
+
+--- @param x number @or vector3d
+--- @param y number|string|item
+--- @param z number?
+--- @param item item|string @LuaItemStack, ItemStack, or item registry id
+--- @param scale number?
+--- @param spinDegreesPerSecond number?
+--- @param bob number? @height in blocks
+--- @param yaw number? @degrees
+--- @param pitch number? @degrees
+--- @param roll number? @degrees
+--- @return boolean
+function worldRenderer.renderItemStack(x, y, z, item, scale, spinDegreesPerSecond, bob, yaw, pitch, roll) end
+
+--- @param x number @or vector3d
+--- @param y number|string
+--- @param z number?
+--- @param text string
+--- @param scale number?
+--- @param red number?
+--- @param green number?
+--- @param blue number?
+--- @param throughWalls boolean?
+--- @param yaw number? @degrees
+--- @param pitch number? @degrees
+--- @param roll number? @degrees
+--- @return boolean
+function worldRenderer.renderText(x, y, z, text, scale, red, green, blue, throughWalls, yaw, pitch, roll) end
+
+--- @param path string
+--- @param x number @or vector3d
+--- @param y number
+--- @param z number?
+--- @param width number
+--- @param height number
+--- @param regionWidth number?
+--- @param regionHeight number?
+--- @param offsetX number?
+--- @param offsetY number?
+--- @param offsetZ number?
+--- @param red number?
+--- @param green number?
+--- @param blue number?
+--- @param alpha number?
+--- @param throughWalls boolean?
+--- @param yaw number? @degrees
+--- @param pitch number? @degrees
+--- @param roll number? @degrees
+--- @return boolean
+function worldRenderer.renderImage(path, x, y, z, width, height, regionWidth, regionHeight, offsetX, offsetY, offsetZ, red, green, blue, alpha, throughWalls, yaw, pitch, roll) end
+
+--- @param points table @array of vector3d or {x,y,z} or {x,y,z} numeric triples
+--- @param red number
+--- @param green number
+--- @param blue number
+--- @param alpha number
+--- @param lineWidth number?
+--- @param throughWalls boolean?
+--- @return boolean
+function worldRenderer.renderLinesFromPoints(points, red, green, blue, alpha, lineWidth, throughWalls) end
+function worldRenderer.renderLine(x1, y1, z1, x2, y2, z2, red, green, blue, alpha, width, throughWalls) end
+function worldRenderer.renderTriangle(x1, y1, z1, x2, y2, z2, x3, y3, z3, red, green, blue, alpha, width, throughWalls) end
+function worldRenderer.renderTriangleFilled(x1, y1, z1, x2, y2, z2, x3, y3, z3, red, green, blue, alpha, throughWalls) end
+function worldRenderer.renderQuad(points, red, green, blue, alpha, throughWalls) end
+function worldRenderer.renderOutlineQuad(x1, y1, z1, x2, y2, z2, x3, y3, z3, x4, y4, z4, red, green, blue, alpha, width, throughWalls) end
+function worldRenderer.renderPolyline(points, red, green, blue, alpha, width, throughWalls, closed) end
+function worldRenderer.renderBezierQuadratic(x1, y1, z1, x2, y2, z2, x3, y3, z3, red, green, blue, alpha, width, throughWalls) end
+function worldRenderer.renderBezierCubic(x1, y1, z1, x2, y2, z2, x3, y3, z3, x4, y4, z4, red, green, blue, alpha, width, throughWalls) end
+function worldRenderer.renderEllipse(x, y, z, rx, ry, yaw, pitch, roll, red, green, blue, alpha, width, throughWalls) end
+function worldRenderer.renderEllipseFilled(x, y, z, rx, ry, yaw, pitch, roll, red, green, blue, alpha, throughWalls) end
+function worldRenderer.renderNgon(x, y, z, radius, sides, yaw, pitch, roll, red, green, blue, alpha, width, throughWalls) end
+function worldRenderer.renderNgonFilled(x, y, z, radius, sides, yaw, pitch, roll, red, green, blue, alpha, throughWalls) end

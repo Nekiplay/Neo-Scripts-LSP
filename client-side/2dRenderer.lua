@@ -106,3 +106,148 @@ function twoRenderer.renderCircle(x, y, radius, red, green, blue, alpha) end
 --- @param alpha number
 --- @return boolean
 function twoRenderer.renderArc(x, y, outerRadius, innerRadius, startAngle, endAngle, red, green, blue, alpha) end
+--- @param x number
+--- @param y number
+--- @param text string
+--- @param red number 0-255
+--- @param green number 0-255
+--- @param blue number 0-255
+--- @param alpha number 0-255
+--- @param shadow boolean?
+--- @param scale number?
+--- @return boolean
+function twoRenderer.renderText(x, y, text, red, green, blue, alpha, shadow, scale) end
+
+--- @param path string
+--- @param x number
+--- @param y number
+--- @param width number
+--- @param height number
+--- @param u number?
+--- @param v number?
+--- @param regionWidth number?
+--- @param regionHeight number?
+--- @return boolean
+function twoRenderer.renderImage(path, x, y, width, height, u, v, regionWidth, regionHeight) end
+
+--- @param x number @left
+--- @param y number @top
+--- @param width number
+--- @param height number
+--- @param red number
+--- @param green number
+--- @param blue number
+--- @param alpha number
+--- @return boolean
+function twoRenderer.renderRect(x, y, width, height, red, green, blue, alpha) end
+
+--- @param x1 number
+--- @param y1 number
+--- @param x2 number
+--- @param y2 number
+--- @param red number
+--- @param green number
+--- @param blue number
+--- @param alpha number
+--- @param thickness number?
+--- @return boolean
+function twoRenderer.renderLine(x1, y1, x2, y2, red, green, blue, alpha, thickness) end
+
+--- @param points table<number, table> @array of {x,y} points
+--- @param red number
+--- @param green number
+--- @param blue number
+--- @param alpha number
+--- @return boolean
+function twoRenderer.renderPolygon(points, red, green, blue, alpha) end
+
+--- @param x number
+--- @param y number
+--- @param itemStack item @LuaItemStack or ItemStack
+--- @param scale number?
+--- @param owner entity?
+--- @param decorations boolean?
+--- @return boolean
+function twoRenderer.renderItemStack(x, y, itemStack, scale, owner, decorations) end
+
+--- @param x number
+--- @param y number
+--- @param radius number
+--- @param red number
+--- @param green number
+--- @param blue number
+--- @param alpha number
+--- @return boolean
+function twoRenderer.renderCircle(x, y, radius, red, green, blue, alpha) end
+
+--- @param x number
+--- @param y number
+--- @param outerRadius number
+--- @param innerRadius number
+--- @param startAngle number @radians
+--- @param endAngle number @radians
+--- @param red number
+--- @param green number
+--- @param blue number
+--- @param alpha number
+--- @return boolean
+function twoRenderer.renderArc(x, y, outerRadius, innerRadius, startAngle, endAngle, red, green, blue, alpha) end
+
+--- @param x number
+--- @param y number
+--- @param outerRadius number
+--- @param red number
+--- @param green number
+--- @param blue number
+--- @param alpha number
+--- @return boolean
+function twoRenderer.renderRing(x, y, outerRadius, innerRadius, red, green, blue, alpha) end
+
+--- @param x number
+--- @param y number
+--- @param radius number
+--- @param startAngle number @radians
+--- @param endAngle number @radians
+--- @param red number
+--- @param green number
+--- @param blue number
+--- @param alpha number
+--- @return boolean
+function twoRenderer.renderSector(x, y, radius, startAngle, endAngle, red, green, blue, alpha) end
+
+--- @param x number
+--- @param y number
+--- @param outerRadius number
+--- @param thickness number
+--- @param startAngle number @radians
+--- @param endAngle number @radians
+--- @param red number
+--- @param green number
+--- @param blue number
+--- @param alpha number
+--- @return boolean
+function twoRenderer.renderArcStroke(x, y, outerRadius, thickness, startAngle, endAngle, red, green, blue, alpha) end
+
+--- @param x1 number @or point/vector/table
+--- @param y1 number
+--- @param x2 number
+--- @param y2 number
+--- @param x3 number
+--- @param y3 number
+--- @param red number
+--- @param green number
+--- @param blue number
+--- @param alpha number
+--- @param width number?
+--- @return boolean
+function twoRenderer.renderTriangle(x1, y1, x2, y2, x3, y3, red, green, blue, alpha, width) end
+function twoRenderer.renderTriangleFilled(x1, y1, x2, y2, x3, y3, red, green, blue, alpha) end
+--- @param points table @array of points
+function twoRenderer.renderPolyline(points, red, green, blue, alpha, width, closed) end
+function twoRenderer.renderConvexPolyFilled(points, red, green, blue, alpha) end
+function twoRenderer.renderBezierQuadratic(x1, y1, x2, y2, x3, y3, red, green, blue, alpha, width) end
+function twoRenderer.renderBezierCubic(x1, y1, x2, y2, x3, y3, x4, y4, red, green, blue, alpha, width) end
+function twoRenderer.renderEllipse(cx, cy, rx, ry, rotationDegrees, red, green, blue, alpha, width) end
+function twoRenderer.renderEllipseFilled(cx, cy, rx, ry, rotationDegrees, red, green, blue, alpha) end
+function twoRenderer.renderNgon(cx, cy, radius, sides, rotationDegrees, red, green, blue, alpha, width) end
+function twoRenderer.renderNgonFilled(cx, cy, radius, sides, rotationDegrees, red, green, blue, alpha) end
