@@ -3,6 +3,24 @@
 --- @class worldRenderer
 local worldRenderer = {}
 
+--- Applies a GLSL fragment shader or an image file for one world-render frame.
+--- Pass GLSL text beginning with #version 330 or a path relative to the game directory.
+--- The callback runs during world extraction. Screen shaders expose InSampler.
+--- The "world" target also exposes DepthSampler. Return true when accepted,
+--- or false and a message when loading or compilation fails.
+--- @param target worldRendererTarget | "hands" | "players" | "mobs" | "items" | "held" | "ground" | "sky" | any
+--- @param source string GLSL source or image file path.
+--- @param option? string Sky layout, or selector callback for outline targets.
+--- @return boolean success
+--- @return string? error
+--- @overload fun(target: "outline", source: string, select: fun(stack: LuaItemStack): boolean | integer): boolean, string?
+--- @overload fun(target: "mob_outline", source: string, select: fun(mob: LuaEntity): boolean | integer): boolean, string?
+--- @overload fun(target: "held_outline", source: string, select: fun(stack: LuaItemStack, hand: "main" | "off"): boolean | integer): boolean, string?
+function worldRenderer.renderShader(target, source, option) end
+
+--- @alias worldRendererTarget "world" | "outline" | "mob_outline" | "held_outline" | "hand_outline" | "hand_item_outline"
+
+
 --- @param box box
 --- @param red number
 --- @param green number
