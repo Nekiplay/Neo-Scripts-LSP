@@ -49,7 +49,15 @@ function server.getPlayer(name_or_uuid) end
 --- @param name string Script name, 1-48 letters, digits, dots, underscores or hyphens
 --- @param source string Lua source, 1-30000 UTF-8 bytes
 --- @return string? request_id Nil if another request is pending
-function server.requestClientScript(player, name, source) end
+--- Asks an online Neo Scripts client to run Lua source and optionally sends image or font assets.
+--- Files are read from the server config/neoscripts/server-modules directory.
+--- @param player entity Online player entity, name, or UUID
+--- @param name string Script name, 1-48 letters, digits, dots, underscores or hyphens
+--- @param source string Lua source, 1-30000 UTF-8 bytes
+--- @param assets? string[] Optional list of distinct PNG, JPG, JPEG, TTF, or OTF filenames. Up to 512 files, 4 GiB each.
+--- @return string? request_id Nil if another request is pending
+--- @overload fun(player: entity, name: string, source: string): string?
+function server.requestClientScript(player, name, source, assets) end
 ---Broadcasts a message to all players (string or text component).
 --- @param message string Message text or text component
 --- @return boolean success
