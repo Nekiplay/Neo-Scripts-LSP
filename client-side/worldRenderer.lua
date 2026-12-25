@@ -112,55 +112,61 @@ function worldRenderer.renderLineFromCursor(x, y, z, red, green, blue, alpha, li
 --- @overload fun(pos: vector3d, blockstate: block): boolean
 function worldRenderer.renderHologramBlock(x, y, z, id) end
 
+--- Draws an item with optional yaw, pitch and roll in degrees. Set spinDegreesPerSecond to 0 for a fixed orientation.
+--- Omitted angles default to 0. Automatic spin is added to the chosen orientation.
 --- @param x number
 --- @param y number
 --- @param z number
 --- @param item item|string @LuaItemStack, ItemStack, or item registry id
---- @param scale number?
---- @param spinDegreesPerSecond number?
---- @param bob number? @height in blocks
---- @param yaw number? @degrees
---- @param pitch number? @degrees
---- @param roll number? @degrees
+--- @param scale? number
+--- @param spinDegreesPerSecond? number Defaults to 45. Set to 0 to disable spin.
+--- @param bob? number Vertical amplitude in blocks. Defaults to 0.08.
+--- @param yaw? number Rotation around the Y axis in degrees.
+--- @param pitch? number Rotation around the X axis in degrees.
+--- @param roll? number Rotation around the Z axis in degrees.
 --- @overload fun(pos: vector3d, item: item|string, scale?: number, spinDegreesPerSecond?: number, bob?: number, yaw?: number, pitch?: number, roll?: number): boolean?
 --- @return boolean?
 function worldRenderer.renderItemStack(x, y, z, item, scale, spinDegreesPerSecond, bob, yaw, pitch, roll) end
 
+--- Draws text with optional yaw, pitch and roll in degrees.
+--- Omit all three angles to face the camera. Pass 0, 0, 0 to lock the orientation to the world.
 --- @param x number
 --- @param y number
 --- @param z number
 --- @param text string
---- @param scale number?
---- @param red number?
---- @param green number?
---- @param blue number?
---- @param throughWalls boolean?
---- @param yaw number? @degrees
---- @param pitch number? @degrees
---- @param roll number? @degrees
+--- @param scale? number
+--- @param red? number
+--- @param green? number
+--- @param blue? number
+--- @param throughWalls? boolean Show through blocks. Defaults to true.
+--- @param yaw? number Rotation around the Y axis in degrees.
+--- @param pitch? number Rotation around the X axis in degrees.
+--- @param roll? number Rotation around the Z axis in degrees.
 --- @overload fun(pos: vector3d, text: string, scale?: number, red?: number, green?: number, blue?: number, throughWalls?: boolean, yaw?: number, pitch?: number, roll?: number): boolean?
 --- @return boolean?
 function worldRenderer.renderText(x, y, z, text, scale, red, green, blue, throughWalls, yaw, pitch, roll) end
 
+--- Draws a local image with optional yaw, pitch and roll in degrees.
+--- Omit all three angles to face the camera. Pass 0, 0, 0 to lock the orientation to the world.
 --- @param path string
 --- @param x number
 --- @param y number
 --- @param z number
 --- @param width number
 --- @param height number
---- @param regionWidth number?
---- @param regionHeight number?
---- @param offsetX number?
---- @param offsetY number?
---- @param offsetZ number?
---- @param red number?
---- @param green number?
---- @param blue number?
---- @param alpha number?
---- @param throughWalls boolean?
---- @param yaw number? @degrees
---- @param pitch number? @degrees
---- @param roll number? @degrees
+--- @param regionWidth? number
+--- @param regionHeight? number
+--- @param offsetX? number
+--- @param offsetY? number
+--- @param offsetZ? number
+--- @param red? number
+--- @param green? number
+--- @param blue? number
+--- @param alpha? number
+--- @param throughWalls? boolean Show through blocks. Defaults to true.
+--- @param yaw? number Rotation around the Y axis in degrees.
+--- @param pitch? number Rotation around the X axis in degrees.
+--- @param roll? number Rotation around the Z axis in degrees.
 --- @overload fun(path: string, pos: vector3d, width: number, height: number, regionWidth?: number, regionHeight?: number, offsetX?: number, offsetY?: number, offsetZ?: number, red?: number, green?: number, blue?: number, alpha?: number, throughWalls?: boolean, yaw?: number, pitch?: number, roll?: number): boolean?
 --- @return boolean?
 function worldRenderer.renderImage(path, x, y, z, width, height, regionWidth, regionHeight, offsetX, offsetY, offsetZ, red, green, blue, alpha, throughWalls, yaw, pitch, roll) end
