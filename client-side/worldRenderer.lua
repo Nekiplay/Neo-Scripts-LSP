@@ -3,9 +3,13 @@
 --- @class worldRenderer
 local worldRenderer = {}
 
+--- Minecraft reverse Z. "visible" or true tests against opaque terrain before translucent glass.
+--- @alias OutlineDepth "visible"|"always"|"never"|"less"|"lequal"|"equal"|"notequal"|"greater"|"gequal"|boolean
+
 --- @class BlockShaderSelection
---- @field blocks string[] Block registry IDs sharing one through-wall silhouette.
+--- @field blocks string[] Block registry IDs sharing one silhouette.
 --- @field radius? integer Positive radius from the camera block, default 16. Limited to loaded terrain.
+--- @field depth? OutlineDepth|fun():OutlineDepth Optional for block_outline, mob_outline and outline. Default "always". Mobs and drops share the last active mode.
 --- @field separate? boolean Assign distinct per-block RGB labels for GLSL edge detection, default false.
 
 --- @class LuaShaderStages
@@ -38,6 +42,7 @@ local worldRenderer = {}
 --- @field select? function Color selector for item, held and mob outlines.
 --- @field blocks? string[] Block identifiers for the block target.
 --- @field radius? integer Block selection radius.
+--- @field depth? OutlineDepth|fun():OutlineDepth Optional for block_outline, mob_outline and outline. Default "always". Mobs and drops share the last active mode.
 --- @field separate? boolean Use individual block labels.
 
 --- Applies a GLSL fragment shader or an image file for one world-render frame.
