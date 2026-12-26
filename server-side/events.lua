@@ -608,6 +608,25 @@ function unregisterResourcePackStatus(callback) end
 registerResourcePackStatusCallback = registerResourcePackStatus
 unregisterResourcePackStatusCallback = unregisterResourcePackStatus
 
+--- @class ClientScriptStatusEvent
+--- @field player entity
+--- @field id string Request ID shared by all entries in the batch.
+--- @field status "accepted"|"declined"|"unavailable"|"timeout"|"busy"|"error"|"disconnected"
+
+--- Reports a single final status per client script request.
+--- @param callback fun(event: ClientScriptStatusEvent)
+--- @return boolean
+function registerClientScriptStatus(callback) end
+
+--- @param callback fun(event: ClientScriptStatusEvent)
+--- @return boolean
+function unregisterClientScriptStatus(callback) end
+
+onClientScriptStatus = registerClientScriptStatus
+registerClientScriptStatusCallback = registerClientScriptStatus
+unregisterClientScriptStatusCallback = unregisterClientScriptStatus
+
+
 --- @class ServerCommandContext
 --- @field sender string
 --- @field player? entity Nil for console commands.

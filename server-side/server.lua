@@ -43,21 +43,34 @@ function server.getOnlinePlayers() end
 --- @return entity?
 function server.getPlayer(name_or_uuid) end
 
----Asks an online Neo Scripts client to run Lua source. Calls from player join callbacks wait for login and channel negotiation.
----The client policy for this server may prompt, allow automatically or deny the request.
---- @param player entity Online player entity, name, or UUID
---- @param name string Script name, 1-48 letters, digits, dots, underscores or hyphens
---- @param source string Lua source, 1-30000 UTF-8 bytes
---- @return string? request_id Nil if another request is pending
---- Asks an online Neo Scripts client to run Lua source and optionally sends image or font assets.
---- Files are read from the server config/neoscripts/server-modules directory.
---- @param player entity Online player entity, name, or UUID
---- @param name string Script name, 1-48 letters, digits, dots, underscores or hyphens
---- @param source string Lua source, 1-30000 UTF-8 bytes
---- @param assets? string[] Distinct filenames in config/neoscripts/server-modules/. Up to 512 image, font or GLSL files. GIF up to 32 MiB, GLSL up to 1 MiB.
---- @return string? request_id Nil if another request is pending
---- @overload fun(player: entity, name: string, source: string): string?
+--- @class ClientScriptFile
+--- @field file string Relative Lua path under server-modules, or a virtual path when lines is supplied.
+--- @field lines? string|string[] UTF-8 Lua text or lines joined with a newline. Omit to read the server file.
+
+--- @class ClientScriptInline
+--- @field file? string Virtual .lua path, defaults to entry_<index>.lua.
+--- @field lines string|string[] Lua text or lines joined with a newline.
+
+--- @alias ClientScriptEntry string|ClientScriptFile|ClientScriptInline
+--- @alias ClientScriptAsset string|ClientScriptFile
+
+--- Queue one request for an online player. A string is one source, an array starts entries in order.
+--- @param player entity|string Player, name or UUID.
+--- @param name string Request name, 1-48 ASCII letters, digits, dots, underscores or hyphens.
+--- @param source string|ClientScriptEntry[] Up to 32 entries. Each source allows 30000 UTF-8 bytes.
+--- @param assets? ClientScriptAsset[] Extra Lua modules, images, fonts or shaders. Up to 512 files including batch entries.
+--- @return string? request_id Nil if unavailable or another request is pending.
 function server.requestClientScript(player, name, source, assets) end
+
+--- One approval and one ClientScriptStatus for the entire batch. Each string entry is Lua code.
+--- require checks the caller's folder, then the batch root, then allowed built-ins.
+--- @param player entity|string
+--- @param name string
+--- @param scripts ClientScriptEntry[] Ordered array of 1-32 scripts.
+--- @param files? ClientScriptAsset[] Filenames under config/neoscripts/server-modules or inline Lua modules.
+--- @return string? request_id
+function server.requestClientScripts(player, name, scripts, files) end
+
 ---Broadcasts a message to all players (string or text component).
 --- @param message string Message text or text component
 --- @return boolean success
