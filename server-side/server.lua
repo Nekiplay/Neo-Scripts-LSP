@@ -54,7 +54,7 @@ function server.getPlayer(name_or_uuid) end
 --- @param player entity Online player entity, name, or UUID
 --- @param name string Script name, 1-48 letters, digits, dots, underscores or hyphens
 --- @param source string Lua source, 1-30000 UTF-8 bytes
---- @param assets? string[] Optional list of distinct PNG, JPG, JPEG, TTF, or OTF filenames. Up to 512 files, 4 GiB each.
+--- @param assets? string[] Distinct filenames in config/neoscripts/server-modules/. Up to 512 image, font or GLSL files. GIF up to 32 MiB, GLSL up to 1 MiB.
 --- @return string? request_id Nil if another request is pending
 --- @overload fun(player: entity, name: string, source: string): string?
 function server.requestClientScript(player, name, source, assets) end

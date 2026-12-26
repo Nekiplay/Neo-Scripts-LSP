@@ -22,13 +22,31 @@ local worldRenderer = {}
 --- @field tese? string
 --- @field comp? string
 
+--- @class LuaSkyFaces
+--- @field left string
+--- @field front string
+--- @field right string
+--- @field back string
+--- @field up string
+--- @field down string
+
+--- @class LuaShaderRequest
+--- @field source string|LuaShaderStages|LuaSkyFaces Image, GLSL, stage table or six images for sky.
+--- @field textures? table<string,string> Up to eight additional sampler2D names mapped to image paths.
+--- @field layout? "auto"|"repeat"|"cross" Sky layout.
+--- @field condition? fun(...):boolean Called without arguments for sky and world.
+--- @field select? function Color selector for item, held and mob outlines.
+--- @field blocks? string[] Block identifiers for the block target.
+--- @field radius? integer Block selection radius.
+--- @field separate? boolean Use individual block labels.
+
 --- Applies a GLSL fragment shader or an image file for one world-render frame.
 --- Pass GLSL text beginning with #version 330 or a path relative to the game directory.
 --- The callback runs during world extraction. Screen shaders expose InSampler.
 --- The "world" target also exposes DepthSampler. Return true when accepted,
 --- or false and a message when loading or compilation fails.
 --- @param target worldRendererTarget | "hands" | "players" | "mobs" | "player_armor" | "horse_armor" | "saddle" | "items" | "held" | "third_person_held" | "ground" | "sky" | "map" | any
---- @param source string|LuaShaderStages GLSL source, stage table or file path.
+--- @param source LuaShaderRequest|string|LuaShaderStages Prefer a request table with a source field.
 --- @param option? string|function|BlockShaderSelection Sky layout, outline selector or block selection.
 --- @param condition? fun(target: LuaEntity|LuaItemStack, hand?: "main"|"off"): boolean Additional Lua condition.
 --- @return boolean success
@@ -38,7 +56,10 @@ local worldRenderer = {}
 --- @overload fun(target: "mob_outline"|"mob"|"mo", source: string|LuaShaderStages, select: fun(mob: LuaEntity): boolean | integer, condition?: fun(mob: LuaEntity): boolean): boolean, string?
 --- @overload fun(target: "held_outline"|"held_item"|"held_o", source: string|LuaShaderStages, select: fun(stack: LuaItemStack, hand: "main" | "off"): boolean | integer, condition?: fun(stack: LuaItemStack, hand: "main" | "off"): boolean): boolean, string?
 --- @overload fun(target: "block_outline"|"block"|"blocks"|"bo", source: string|LuaShaderStages, selection: BlockShaderSelection, condition?: fun(state: block, pos: blockpos): boolean): boolean, string?
---- @overload fun(target: "player_armor"|"horse_armor"|"saddle", source: string, option?: string, condition?: fun(stack: LuaItemStack, owner: LuaEntity): boolean): boolean, string?
+--- @overload fun(target: "player_armor"|"horse_armor"|"saddle", source: string|LuaShaderStages, option?: string, condition?: fun(stack: LuaItemStack, owner: LuaEntity): boolean): boolean, string?
+--- @overload fun(target: "sky", source: string|LuaShaderStages, option?: "auto"|"repeat"|"cross"): boolean, string?
+--- @overload fun(target: "world"|"screen"|"post", source: string|LuaShaderStages, condition: fun(): boolean): boolean, string?
+--- @overload fun(target: "world"|"screen"|"post", source: string|LuaShaderStages, option: nil, condition: fun(): boolean): boolean, string?
 --- @overload fun(target: LuaEntity, source: string, option?: string, condition?: fun(entity: LuaEntity): boolean): boolean, string?
 function worldRenderer.renderShader(target, source, option, condition) end
 

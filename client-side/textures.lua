@@ -11,4 +11,12 @@ local textures = {}
 --- @return boolean
 function textures.relief(kind, id, callback) end
 
+--- Replace a texture resource once at startup. Resource names omit textures/<kind>/ and .png.
+--- Animated GIFs are supported for item and block sprites. Clearing reloads resources.
+--- @param kind "block"|"item"|"entity"
+--- @param name string
+--- @param path string
+--- @return boolean
+function textures.replace(kind, name, path) end
+
 return textures
