@@ -8,26 +8,41 @@ local worldRenderer = {}
 --- @field radius? integer Positive radius from the camera block, default 16. Limited to loaded terrain.
 --- @field separate? boolean Assign distinct per-block RGB labels for GLSL edge detection, default false.
 
+--- @class LuaShaderStages
+--- @field vertex? string Vertex GLSL or path. Defaults to the screen triangle.
+--- @field fragment? string Required for graphics.
+--- @field geometry? string Triangle geometry shader.
+--- @field tess_control? string Three vertices per patch. Requires tess_evaluation.
+--- @field tess_evaluation? string Requires tess_control.
+--- @field compute? string Standalone 8x8 compute pass. Input sampler binding 0, output rgba8 image binding 1.
+--- @field vert? string
+--- @field frag? string
+--- @field geom? string
+--- @field tesc? string
+--- @field tese? string
+--- @field comp? string
+
 --- Applies a GLSL fragment shader or an image file for one world-render frame.
 --- Pass GLSL text beginning with #version 330 or a path relative to the game directory.
 --- The callback runs during world extraction. Screen shaders expose InSampler.
 --- The "world" target also exposes DepthSampler. Return true when accepted,
 --- or false and a message when loading or compilation fails.
---- @param target worldRendererTarget | "hands" | "players" | "mobs" | "items" | "held" | "third_person_held" | "ground" | "sky" | "map" | any
---- @param source string GLSL source or image file path.
+--- @param target worldRendererTarget | "hands" | "players" | "mobs" | "player_armor" | "horse_armor" | "saddle" | "items" | "held" | "third_person_held" | "ground" | "sky" | "map" | any
+--- @param source string|LuaShaderStages GLSL source, stage table or file path.
 --- @param option? string|function|BlockShaderSelection Sky layout, outline selector or block selection.
 --- @param condition? fun(target: LuaEntity|LuaItemStack, hand?: "main"|"off"): boolean Additional Lua condition.
 --- @return boolean success
 --- @return string? error
 --- A selector can return color 0xRRGGBB and optional outline thickness from 0.0 to 1.0.
---- @overload fun(target: "outline", source: string, select: fun(stack: LuaItemStack): boolean | integer, condition?: fun(stack: LuaItemStack): boolean): boolean, string?
---- @overload fun(target: "mob_outline", source: string, select: fun(mob: LuaEntity): boolean | integer, condition?: fun(mob: LuaEntity): boolean): boolean, string?
---- @overload fun(target: "held_outline", source: string, select: fun(stack: LuaItemStack, hand: "main" | "off"): boolean | integer, condition?: fun(stack: LuaItemStack, hand: "main" | "off"): boolean): boolean, string?
---- @overload fun(target: "block_outline", source: string, selection: BlockShaderSelection, condition?: fun(state: block, pos: blockpos): boolean): boolean, string?
+--- @overload fun(target: "outline"|"item"|"drop"|"item_outline"|"io", source: string|LuaShaderStages, select: fun(stack: LuaItemStack): boolean | integer, condition?: fun(stack: LuaItemStack): boolean): boolean, string?
+--- @overload fun(target: "mob_outline"|"mob"|"mo", source: string|LuaShaderStages, select: fun(mob: LuaEntity): boolean | integer, condition?: fun(mob: LuaEntity): boolean): boolean, string?
+--- @overload fun(target: "held_outline"|"held_item"|"held_o", source: string|LuaShaderStages, select: fun(stack: LuaItemStack, hand: "main" | "off"): boolean | integer, condition?: fun(stack: LuaItemStack, hand: "main" | "off"): boolean): boolean, string?
+--- @overload fun(target: "block_outline"|"block"|"blocks"|"bo", source: string|LuaShaderStages, selection: BlockShaderSelection, condition?: fun(state: block, pos: blockpos): boolean): boolean, string?
+--- @overload fun(target: "player_armor"|"horse_armor"|"saddle", source: string, option?: string, condition?: fun(stack: LuaItemStack, owner: LuaEntity): boolean): boolean, string?
 --- @overload fun(target: LuaEntity, source: string, option?: string, condition?: fun(entity: LuaEntity): boolean): boolean, string?
 function worldRenderer.renderShader(target, source, option, condition) end
 
---- @alias worldRendererTarget "world" | "outline" | "block_outline" | "mob_outline" | "held_outline" | "hand_outline" | "hand_item_outline" | "map"
+--- @alias worldRendererTarget "block"|"blocks"|"bo"|"mob"|"mo"|"item"|"drop"|"item_outline"|"io"|"hand"|"arm"|"ho"|"held_item"|"held_o"|"hand_item"|"combined"|"screen"|"post"|"player"|"armor"|"horse"|"third_held"|"world" | "outline" | "block_outline" | "mob_outline" | "held_outline" | "hand_outline" | "hand_item_outline" | "map"
 
 
 --- @param box box
