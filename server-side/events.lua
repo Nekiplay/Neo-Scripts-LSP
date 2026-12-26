@@ -171,6 +171,7 @@ function registerAttackBlockCallback(callback) end
 ---Called when a player right clicks a block. Return false to cancel.
 --- @class server_useblock_event : server_interaction_event
 --- @field blockpos blockpos Used block position
+--- @field blockstate blockstate Clicked state with its custom identifier for runtime blocks.
 --- @field direction direction Block face
 
 ---Registers a function that is triggered when a block is used.

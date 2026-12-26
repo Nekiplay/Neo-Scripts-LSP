@@ -45,12 +45,12 @@ function server.getPlayer(name_or_uuid) end
 
 --- @class ClientScriptFile
 --- @field file string Relative Lua path under server-modules, or a virtual path when lines is supplied.
---- @field common? boolean For script entries only. Defines runtime items on both peers.
+--- @field common? boolean For script entries only. Defines runtime items and blocks on both peers.
 --- @field lines? string|string[] UTF-8 Lua text or lines joined with a newline. Omit to read the server file.
 
 --- @class ClientScriptInline
 --- @field file? string Virtual .lua path, defaults to entry_<index>.lua.
---- @field common? boolean Run restricted content.registerItem declarations on server and client before client entries.
+--- @field common? boolean Run restricted content.registerItem and content.registerBlock declarations on server and client before client entries.
 --- @field lines string|string[] Lua text or lines joined with a newline.
 
 --- @alias ClientScriptEntry string|ClientScriptFile|ClientScriptInline

@@ -9,6 +9,26 @@
 --- @field screenHeight number GUI-scaled screen height
 local twoRenderer = {}
 
+--- @class HudShaderOptions
+--- @field textures? table<string,string> Up to eight named sampler paths.
+--- @field params? number[]|{x:number,y:number,z:number,w:number} Defaults to zeros.
+--- @field color? number[]|{r:number,g:number,b:number,a:number} Defaults to ones.
+--- @field condition? fun():boolean Skip this frame when false.
+--- @field under? boolean Before Minecraft GUI if true, after it by default.
+--- @field radius? number Rectangle radius uniform in GUI units, default 0.
+--- @field margin? number Extra scissor area in GUI units, default 32.
+
+--- @class HudShaderRequest: HudShaderOptions
+--- @field source string|LuaShaderStages
+
+--- Queue a shader for this frame. InSampler and SceneSampler read the frame before this pass.
+--- @overload fun(source:string|LuaShaderStages|HudShaderRequest, x:number, y:number, width:number, height:number, options?:HudShaderOptions|fun():boolean):boolean, string?
+--- @param source string|LuaShaderStages|HudShaderRequest GLSL, path, stages or request with inline options.
+--- @param options? HudShaderOptions|fun():boolean
+--- @return boolean success
+--- @return string? error
+function twoRenderer.renderShader(source, options) end
+
 --- @class scale
 --- @field width number
 --- @field height number
