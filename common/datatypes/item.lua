@@ -17,7 +17,7 @@
 --- @class item
 --- @field blockstate block? Block data
 --- @field id integer Item id
---- @field identifier string Block translation id like "minecraft:lever"
+--- @field identifier string Item identifier, including the custom ID of a common runtime item
 --- @field tranlation_id string Block translation id like "item.minecraft.lever"
 --- @field translation_id string Alias for tranlation_id
 --- @field count number Item count (writable, clamped to 1..max_count)

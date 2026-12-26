@@ -45,10 +45,12 @@ function server.getPlayer(name_or_uuid) end
 
 --- @class ClientScriptFile
 --- @field file string Relative Lua path under server-modules, or a virtual path when lines is supplied.
+--- @field common? boolean For script entries only. Defines runtime items on both peers.
 --- @field lines? string|string[] UTF-8 Lua text or lines joined with a newline. Omit to read the server file.
 
 --- @class ClientScriptInline
 --- @field file? string Virtual .lua path, defaults to entry_<index>.lua.
+--- @field common? boolean Run restricted content.registerItem declarations on server and client before client entries.
 --- @field lines string|string[] Lua text or lines joined with a newline.
 
 --- @alias ClientScriptEntry string|ClientScriptFile|ClientScriptInline
@@ -63,6 +65,7 @@ function server.getPlayer(name_or_uuid) end
 function server.requestClientScript(player, name, source, assets) end
 
 --- One approval and one ClientScriptStatus for the entire batch. Each string entry is Lua code.
+--- Common item models are checked before accepted. Missing models return error.
 --- require checks the caller's folder, then the batch root, then allowed built-ins.
 --- @param player entity|string
 --- @param name string
