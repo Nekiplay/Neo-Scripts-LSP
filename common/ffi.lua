@@ -73,14 +73,15 @@ function ffi.copy(dest, src, len) end
 ---@param value? integer
 function ffi.fill(dest, len, value) end
 
----All fixed parameters are forwarded in order. Structs by value are independent
+---All declared parameters are forwarded in order. Structs by value are independent
 ---cdata copies. Cast pointers to read or update the referenced struct.
 ---Return matching cdata for a struct result. Keep the callback pointer alive
 ---until the native library stops calling it.
----@param prototype string Fixed C signature, e.g. "Point(Point, Point, float, int, ptr)". No C varargs.
+---@param prototype string C signature, e.g. "Point(Point, Point)" or "Point(int, ...)".
 ---@param callback fun(...: ffi.result): ffi.result First Lua result is passed to C. Void callbacks may omit it.
+---@param extraTypes? string[] Required only for C ... on x86-64. List the extra C types in order, identical for every call. Use {} for no extras.
 ---@return ffi.cdata pointer
-function ffi.callback(prototype, callback) end
+function ffi.callback(prototype, callback, extraTypes) end
 
 ---@param data ffi.cdata
 ---@param finalizer? fun(data: ffi.cdata)
