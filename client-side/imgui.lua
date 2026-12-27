@@ -348,25 +348,25 @@ function imgui.separatorText(text) end
 -- IMAGES
 -- ============================================
 
---- @buildSrc/src/main/java/com/nekiplay/neoscripts/init/InitInjectingClassVisitor.java imgui.Image
+--- @class imgui.Image
 imgui.Image = {}
 
----Load an image from path and return.
---- @param path string Path to image file
---- @return imgui.Image
+---Load a texture from an image file on the render thread.
+--- @param path string
+--- @return boolean
 function imgui.Image.loadImage(path) end
 
----Load an image from path and return.
---- @return number
+---Current ImGui texture handle, or 0 when unavailable. On Vulkan this selects
+---a Minecraft texture view and sampler. Obtain a fresh handle after reloading.
+--- @return integer
 function imgui.Image.getId() end
 
----Free image object from memory.
+---Release the image and invalidate its handle.
 function imgui.Image.release() end
 
----Create an image object from path.
---- @param path string Path to image file
+---Create an empty image for the active graphics backend on Fabric or NeoForge.
 --- @return imgui.Image
-function imgui.createImageObject(path) end
+function imgui.createImageObject() end
 
 --- Render an image
 --- @param image userdata|number
