@@ -36,6 +36,7 @@ local worldRenderer = {}
 
 --- @class LuaShaderRequest
 --- @field source string|LuaShaderStages|LuaSkyFaces Image, GLSL, stage table or six images for sky.
+--- @field prepass? string Optional held_outline fragment GLSL or path. Both stages must be strings. The first reads the mask from InSampler. The second reads its RGBA8 output from InSampler and the original mask from SceneSampler.
 --- @field textures? table<string,string> Up to eight additional sampler2D names mapped to image paths.
 --- @field layout? "auto"|"repeat"|"cross" Sky layout.
 --- @field condition? fun(...):boolean Called without arguments for sky and world.
