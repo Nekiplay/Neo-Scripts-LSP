@@ -80,6 +80,17 @@ function register2DRenderer(callback) end
 --- @return boolean
 function registerKeyEvent(callback) end
 
+---Receives one Unicode code point as text after keyboard layout processing.
+---Return false to consume the character before Minecraft handles it.
+---@param callback fun(text: string): boolean?
+---@return boolean
+function registerCharTypedEvent(callback) end
+
+---Remove the same function passed to registerCharTypedEvent.
+---@param callback fun(text: string): boolean?
+---@return boolean
+function unregisterCharTypedEvent(callback) end
+
 ---Registers a function that is triggered when a chat message is received.
 --- @param callback fun(text: string, overlay: boolean, json: string)
 --- @return boolean

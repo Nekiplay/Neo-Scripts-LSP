@@ -3,6 +3,13 @@
 --- @class input
 local input = {}
 
+---Active keyboard layout on the Windows or Linux client thread. Unavailable values are nil.
+---Linux may infer ru/en from key labels when XKB metadata is unavailable.
+---Wayland checks Fcitx5 and IBus asynchronously. Recognized Chinese engines return "zh" and the engine ID.
+--- @return string? language Language code such as "en" or "ru".
+--- @return string? layoutId Windows KLID, Linux XKB layout with optional variant, or Chinese engine ID.
+function input.getKeyboardLayout() end
+
 --- @return boolean
 function input.useItem() end
 
