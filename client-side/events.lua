@@ -76,11 +76,14 @@ function registerWorldRenderer(callback) end
 function register2DRenderer(callback) end
 
 ---Registers a function that is triggered when the keyboard and mouse are pressed.
+---Uses GLFW key codes on both 26.2 and 26.3. Enter = 257, keypad Enter = 335, Backspace = 259, Escape = 256.
+---Mouse buttons use 0 for left, 1 for right and 2 for middle.
 --- @param callback fun(key: number, action: string)
 --- @return boolean
 function registerKeyEvent(callback) end
 
 ---Receives one Unicode code point as text after keyboard layout processing.
+---On 26.3 a registered listener enables SDL text input. Check your widget's focus before accepting text.
 ---Return false to consume the character before Minecraft handles it.
 ---@param callback fun(text: string): boolean?
 ---@return boolean

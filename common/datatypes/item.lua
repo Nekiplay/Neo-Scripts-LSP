@@ -10,9 +10,9 @@
 --- @field signature string? Property signature, empty for unsigned inline profiles
 
 --- @class item_profile
---- @field id integer[] UUID split into 4 integers
---- @field name string Profile name
---- @field properties item_profile_property[] Profile properties (writable: unsigned "textures" properties pointing to textures.minecraft.net are trusted)
+--- @field id integer[]? UUID split into 4 integers
+--- @field name string? Player name for Minecraft skin lookup
+--- @field properties item_profile_property[]? Explicit textures take precedence over a name or UUID.
 
 --- @class item
 --- @field blockstate block? Block data
@@ -38,7 +38,7 @@
 --- @field lore string[] Item lore (writable via table of strings)
 --- @field enchantments enchantments[] (writable) Item enchantments
 --- @field hypixel_enchantments enchantments[] (writable) Hypixel SkyBlock Item enchantments
---- @field profile item_profile? Player head profile (readable and writable)
+--- @field profile item_profile|string|nil Assign a player name or profile table. Reading returns a table or nil.
 --- @field nbt string (writable, SNBT, item ID must match) Item nbt
 --- @field model_id string? (writable) String custom model selector used by resource packs
 --- @field custom_model_data number? (writable) Numeric custom model selector used by resource packs
