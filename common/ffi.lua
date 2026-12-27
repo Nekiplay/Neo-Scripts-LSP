@@ -1,0 +1,91 @@
+---@meta
+
+---@class ffi.ctype
+---@field name string
+---@field size integer
+---@field alignment integer
+
+---Fields follow the C declaration. Arrays use zero-based indices.
+---@class ffi.cdata
+---@field [string] number|boolean|ffi.cdata|nil
+---@field [integer] number|boolean|ffi.cdata|nil
+---@operator add(integer): ffi.cdata
+
+---@class ffi.layout
+---@field name string
+---@field layout string[][] Ordered pairs of field name and C type.
+---@field packed? boolean
+---@field union? boolean
+
+---@alias ffi.argument number|boolean|string|ffi.cdata|nil
+---@alias ffi.result number|boolean|ffi.cdata|nil
+
+---Call a symbol with dot syntax. A declared struct parameter takes matching cdata
+---by value. A pointer takes its address. Struct results are independent cdata.
+---@class ffi.library
+---@field [string] fun(...: ffi.argument): ffi.result
+
+---@class ffi
+---@field os string
+---@field C ffi.library Current process symbols.
+local ffi = {}
+
+---Declare C types and prototypes before calling symbols. A trailing ... permits
+---extra arguments. Other prototypes require exactly the declared argument count.
+---@overload fun(def: nil, config: ffi.layout): string
+---@param def string
+function ffi.cdef(def) end
+
+---@param name string
+---@return ffi.library
+function ffi.load(name) end
+
+---@param type string
+---@param count? integer
+---@return ffi.cdata
+function ffi.new(type, count) end
+
+---@param type string
+---@param ptr ffi.cdata|number
+---@return ffi.cdata
+function ffi.cast(type, ptr) end
+
+---@param type string|ffi.ctype|ffi.cdata
+---@return integer
+function ffi.sizeof(type) end
+
+---@param type string|ffi.cdata
+---@return ffi.ctype?
+function ffi.typeof(type) end
+
+---@param ptr ffi.cdata
+---@param len? integer
+---@return string?
+function ffi.string(ptr, len) end
+
+---@param dest ffi.cdata|number
+---@param src ffi.cdata|string|number
+---@param len? integer
+function ffi.copy(dest, src, len) end
+
+---@param dest ffi.cdata|number
+---@param len integer
+---@param value? integer
+function ffi.fill(dest, len, value) end
+
+---@param prototype string
+---@param callback function
+---@return ffi.cdata
+function ffi.callback(prototype, callback) end
+
+---@param data ffi.cdata
+---@param finalizer? fun(data: ffi.cdata)
+---@return ffi.cdata
+function ffi.gc(data, finalizer) end
+
+---@param type string|ffi.ctype
+---@param mt table
+---@return string
+function ffi.metatype(type, mt) end
+
+return ffi
