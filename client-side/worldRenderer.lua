@@ -10,6 +10,7 @@ local worldRenderer = {}
 --- @field blocks string[] Block registry IDs sharing one silhouette.
 --- @field radius? integer Positive radius from the camera block, default 16. Limited to loaded terrain.
 --- @field depth? OutlineDepth|fun():OutlineDepth Optional for block_outline, mob_outline and outline. Default "always". Mobs and drops share the last active mode.
+--- @field model? boolean Use the baked block model and texture cutouts (default true). False or no model quads uses a full cube.
 --- @field separate? boolean Assign distinct per-block RGB labels for GLSL edge detection, default false.
 
 --- @class LuaShaderStages
@@ -44,6 +45,7 @@ local worldRenderer = {}
 --- @field blocks? string[] Block identifiers for the block target.
 --- @field radius? integer Block selection radius.
 --- @field depth? OutlineDepth|fun():OutlineDepth Optional for block_outline, mob_outline and outline. Default "always". Mobs and drops share the last active mode.
+--- @field model? boolean Use the baked block model and texture cutouts (default true). False or no model quads uses a full cube.
 --- @field separate? boolean Use individual block labels.
 
 --- Applies a GLSL fragment shader or an image file for one world-render frame.
