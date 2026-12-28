@@ -106,7 +106,7 @@ function twoRenderer.renderItemStack(x, y, itemStack, scale, owner, decorations)
 --- Their armor and leggings texture slots default to diamond.
 --- @param x number
 --- @param y number
---- @param model string|BlockPackModel Model ID, local JSON path or block.getModel() result.
+--- @param model string|BlockPackModel|ItemPackModel Model ID, local JSON path or block.getModel() / item.getModel() result.
 --- @param textures? table<string,string> Texture slot names mapped to active pack IDs (mypack:block/marble) or local PNG paths.
 --- @param size? number GUI pixels per model unit (default 32).
 --- @param yaw? number Y rotation in degrees.

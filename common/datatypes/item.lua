@@ -14,7 +14,17 @@
 --- @field name string? Player name for Minecraft skin lookup
 --- @field properties item_profile_property[]? Explicit textures take precedence over a name or UUID.
 
+--- @class ItemPackModel
+--- @field id string Namespaced model resource ID, such as minecraft:block/stone
+--- @field json string Original model file before parent inheritance
+--- @field parent? string Direct parent model ID
+--- @field textures table<string,string> Inherited textures with aliases resolved
+--- @field elements? table[] Cuboids, absent for generated sprites
+--- @field group integer Position in the active GUI model list, starting at 1
+
 --- @class item
+--- @field model ItemPackModel? First active GUI model (read only). Use model_id for the string selector.
+--- @field models ItemPackModel[]? Active client JSON models in composite order
 --- @field texture string? Client PNG resource ID for the first sprite of the current GUI model, falling back to its particle sprite.
 --- @field texture_pack string? ID of the active pack supplying this PNG.
 --- @field blockstate block? Block data
@@ -63,6 +73,12 @@
 --- Values can be boolean / integer / number / string / table (converted to NBT).
 --- @field [string] boolean|integer|number|string|table
 local item = {}
+
+--- @return ItemPackModel? model First active GUI model, nil without a readable client model.
+function item.getModel() end
+
+--- @return ItemPackModel[]? models All active GUI model parts in order, nil if unavailable.
+function item.getModels() end
 
 --- Resolve the first sprite of the current GUI model, falling back to its particle sprite. Works with mod namespaces and resource pack overrides.
 --- @return string? texture Full resource ID such as minecraft:textures/item/diamond.png, or nil without a client PNG.

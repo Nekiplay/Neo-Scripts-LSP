@@ -205,7 +205,7 @@ function worldRenderer.renderItemStack(x, y, z, item, scale, spinDegreesPerSecon
 --- @param x number
 --- @param y number
 --- @param z number
---- @param model string|BlockPackModel Model ID, local JSON path or block.getModel() result.
+--- @param model string|BlockPackModel|ItemPackModel Model ID, local JSON path or block.getModel() / item.getModel() result.
 --- @param textures? table<string,string> Texture slot names mapped to active pack IDs (mypack:block/marble) or local PNG paths.
 --- @param scale? number Blocks per model unit (default 1).
 --- @param yaw? number Y rotation in degrees.
@@ -213,7 +213,7 @@ function worldRenderer.renderItemStack(x, y, z, item, scale, spinDegreesPerSecon
 --- @param roll? number Z rotation in degrees.
 --- @param throughWalls? boolean Defaults to false.
 --- @param shader? string|LuaShaderStages|HudShaderRequest Optional mask shader.
---- @overload fun(pos: vector3d, model: string|BlockPackModel, textures?: table<string,string>, scale?: number, yaw?: number, pitch?: number, roll?: number, throughWalls?: boolean, shader?: string|LuaShaderStages|HudShaderRequest): boolean?, string?
+--- @overload fun(pos: vector3d, model: string|BlockPackModel|ItemPackModel, textures?: table<string,string>, scale?: number, yaw?: number, pitch?: number, roll?: number, throughWalls?: boolean, shader?: string|LuaShaderStages|HudShaderRequest): boolean?, string?
 --- @return boolean? success
 --- @return string? error
 function worldRenderer.renderModel(x, y, z, model, textures, scale, yaw, pitch, roll, throughWalls, shader) end
