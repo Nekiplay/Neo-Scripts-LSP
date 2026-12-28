@@ -199,7 +199,9 @@ function worldRenderer.renderHologramBlock(x, y, z, id) end
 --- @return boolean?
 function worldRenderer.renderItemStack(x, y, z, item, scale, spinDegreesPerSecond, bob, yaw, pitch, roll) end
 
---- Draw a Minecraft JSON model centered at the given coordinates.
+--- Draw a JSON model or Minecraft player armor centered at the given coordinates.
+--- Use minecraft:player_armor or minecraft:player_slim_armor for native armor layers.
+--- Their armor and leggings texture slots default to diamond.
 --- @param x number
 --- @param y number
 --- @param z number

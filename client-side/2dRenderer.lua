@@ -101,7 +101,9 @@ function twoRenderer.renderPolygon(options) end
 --- @return boolean
 function twoRenderer.renderItemStack(x, y, itemStack, scale, owner, decorations) end
 
---- Draw a Minecraft JSON model centered at the given coordinates.
+--- Draw a JSON model or Minecraft player armor centered at the given coordinates.
+--- Use minecraft:player_armor or minecraft:player_slim_armor for native armor layers.
+--- Their armor and leggings texture slots default to diamond.
 --- @param x number
 --- @param y number
 --- @param model string|BlockPackModel Model ID, local JSON path or block.getModel() result.
