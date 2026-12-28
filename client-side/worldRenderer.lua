@@ -195,9 +195,11 @@ function worldRenderer.renderHologramBlock(x, y, z, id) end
 --- @param yaw? number Rotation around the Y axis in degrees.
 --- @param pitch? number Rotation around the X axis in degrees.
 --- @param roll? number Rotation around the Z axis in degrees.
---- @overload fun(pos: vector3d, item: item|string, scale?: number, spinDegreesPerSecond?: number, bob?: number, yaw?: number, pitch?: number, roll?: number): boolean?
+--- @overload fun(pos: vector3d, item: item|string, scale?: number, spinDegreesPerSecond?: number, bob?: number, yaw?: number, pitch?: number, roll?: number, shader?: string|LuaShaderStages|ItemShaderRequest): boolean?, string?
+--- @param shader? string|LuaShaderStages|ItemShaderRequest
 --- @return boolean?
-function worldRenderer.renderItemStack(x, y, z, item, scale, spinDegreesPerSecond, bob, yaw, pitch, roll) end
+--- @return string? error
+function worldRenderer.renderItemStack(x, y, z, item, scale, spinDegreesPerSecond, bob, yaw, pitch, roll, shader) end
 
 --- Draws text with optional yaw, pitch and roll in degrees.
 --- Omit all three angles to face the camera. Pass 0, 0, 0 to lock the orientation to the world.

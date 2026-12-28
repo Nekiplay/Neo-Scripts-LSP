@@ -29,6 +29,22 @@ local twoRenderer = {}
 --- @return string? error
 function twoRenderer.renderShader(source, options) end
 
+--- @class ItemShaderRequest
+--- @field source string|LuaShaderStages Fragment shader or file path.
+--- @field condition? fun(stack:item,slot?:integer):boolean Slot is the zero-based menu index for inventory calls.
+--- @field textures? table<string,string>
+--- @field params? number[]|{x:number,y:number,z:number,w:number}
+--- @field color? number[]|{r:number,g:number,b:number,a:number}
+--- @field radius? number
+--- @field margin? number GUI only.
+--- @field under? boolean GUI only.
+
+--- Apply a shader to active, nonempty slots of the current container screen.
+--- @param shader string|LuaShaderStages|ItemShaderRequest
+--- @return boolean success
+--- @return string? error
+function twoRenderer.renderInventoryShader(shader) end
+
 --- @class scale
 --- @field width number
 --- @field height number
@@ -98,8 +114,10 @@ function twoRenderer.renderPolygon(options) end
 --- @param scale number?
 --- @param owner entity?
 --- @param decorations boolean?
+--- @param shader? string|LuaShaderStages|ItemShaderRequest
 --- @return boolean
-function twoRenderer.renderItemStack(x, y, itemStack, scale, owner, decorations) end
+--- @return string? error
+function twoRenderer.renderItemStack(x, y, itemStack, scale, owner, decorations, shader) end
 
 --- @param x number
 --- @param y number
