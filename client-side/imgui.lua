@@ -304,17 +304,31 @@ function imgui.render() end
 -- TEXT
 -- ============================================
 
---- Render text
---- @param text string
-function imgui.text(text) end
+--- @class ImGuiTextShaderRequest
+--- @field source string|LuaShaderStages Fragment GLSL, a path or graphics stages. InSampler alpha contains the glyphs.
+--- @field params? number[]|{x:number,y:number,z:number,w:number} Four Shader2D parameters, zero by default.
+--- @field textures? table<string,string> Up to eight named sampler paths.
+--- @field margin? number Padding in pixels, 0..128 rounded up. Defaults to 4.
+--- @field condition? fun(text:string):boolean Return false to draw the original text.
+--- @alias ImGuiTextShader string|LuaShaderStages|ImGuiTextShaderRequest
 
---- Render colored text
+--- Render text in the current style. A shader error leaves ordinary text visible.
+--- @param text string
+--- @param shader? ImGuiTextShader
+--- @return false|nil success False on shader error, nil on success.
+--- @return string? error
+function imgui.text(text, shader) end
+
+--- Render colored text. Shader2D.color receives the text RGBA.
 --- @param r number 0-1
 --- @param g number 0-1
 --- @param b number 0-1
---- @param a number? optional 0-1
+--- @param a number 0-1
 --- @param text string
-function imgui.textColored(r, g, b, a, text) end
+--- @param shader? ImGuiTextShader
+--- @return false|nil success False on shader error, nil on success.
+--- @return string? error
+function imgui.textColored(r, g, b, a, text, shader) end
 
 --- Render disabled text
 --- @param text string
@@ -328,8 +342,10 @@ function imgui.bulletText(text) end
 --- @param text string
 --- @param hideTextAfterDoubleHash boolean? optional
 --- @param wrapWidth number? optional
---- @return number width, number height
-function imgui.calcTextSize(text, hideTextAfterDoubleHash, wrapWidth) end
+--- @param size? integer Font size in pixels (1..128), matching dl.renderText. Defaults to the current font size.
+--- @return number width
+--- @return number height
+function imgui.calcTextSize(text, hideTextAfterDoubleHash, wrapWidth, size) end
 
 --- Render wrapped text
 --- @param text string
@@ -1466,7 +1482,43 @@ function imgui.pathStroke(color, flags, thickness) end
 -- DRAW LIST (dl)
 -- ============================================
 
---- Render text on draw list
+--- @class ImGuiShaderOptions
+--- @field condition? fun():boolean Return false to skip this frame.
+--- @field textures? table<string,string> Up to eight named sampler paths.
+--- @field params? number[]|{x:number,y:number,z:number,w:number} Defaults to zeros.
+--- @field color? number[]|{r:number,g:number,b:number,a:number} Defaults to ones.
+
+--- @class ImGuiShaderRequest: ImGuiShaderOptions
+--- @field source string|LuaShaderStages
+
+--- @class ImGuiRectShaderOptions: ImGuiShaderOptions
+--- @field under? boolean Draw behind the ImGui layer. Defaults to false.
+--- @field radius? number Corner radius in ImGui units. Defaults to 0.
+--- @field margin? number Extra scissor area in ImGui units. Defaults to 32.
+
+--- @class ImGuiRectShaderRequest: ImGuiRectShaderOptions
+--- @field source string|LuaShaderStages
+
+--- Process this script's ImGui layer for the current frame. The last call wins.
+--- @overload fun(target:'2d'|'ui'|'imgui'|'hud', source:string|LuaShaderStages|ImGuiShaderRequest, options?:ImGuiShaderOptions|fun():boolean):boolean, string?
+--- @param source string|LuaShaderStages|ImGuiShaderRequest GLSL, path, stages or request with inline options.
+--- @param options? ImGuiShaderOptions|fun():boolean
+--- @return boolean success
+--- @return string? error
+function imgui.renderShader(source, options) end
+
+--- Queue a rectangle effect for the current frame. InSampler reads the ImGui layer, SceneSampler the frame behind it.
+--- @param source string|LuaShaderStages|ImGuiRectShaderRequest GLSL, path, graphics stages or request with inline options.
+--- @param x number Left position in ImGui units.
+--- @param y number Top position in ImGui units.
+--- @param width number Positive width.
+--- @param height number Positive height.
+--- @param options? ImGuiRectShaderOptions|fun():boolean
+--- @return boolean success
+--- @return string? error
+function imgui.dl.renderShader(source, x, y, width, height, options) end
+
+--- Render text on the background draw list. A shader error leaves ordinary text visible.
 --- @param x number
 --- @param y number
 --- @param text string
@@ -1474,8 +1526,11 @@ function imgui.pathStroke(color, flags, thickness) end
 --- @param green number? optional 0-255
 --- @param blue number? optional 0-255
 --- @param alpha number? optional 0-255
---- @return boolean
-function imgui.dl.renderText(x, y, text, red, green, blue, alpha) end
+--- @param shader? ImGuiTextShader
+--- @param size? integer Font size in pixels (1..128). Defaults to the current font size.
+--- @return boolean success True for ordinary text and skipped effects.
+--- @return string? error
+function imgui.dl.renderText(x, y, text, red, green, blue, alpha, shader, size) end
 
 --- Render image on draw list
 --- @param textureID number
