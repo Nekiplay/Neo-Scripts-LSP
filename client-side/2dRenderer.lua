@@ -30,6 +30,7 @@ local twoRenderer = {}
 function twoRenderer.renderShader(source, options) end
 
 --- @class TextShaderRequest
+--- @field prepass? string|LuaShaderStages World text only. Both passes can sample reverse-Z DepthSampler. With prepass, source reads its result in InSampler and the original glyph mask in SceneSampler.
 --- @field source string|LuaShaderStages Fragment shader or file path.
 --- @field condition? fun(text:string):boolean False leaves the normal text visible.
 --- @field textures? table<string,string>
