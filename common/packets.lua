@@ -24,14 +24,14 @@ function packets.sendToServer(channel, data) end
 function packets.send_to_server(channel, data) end
 function packets.c2s(channel, data) end
 
----Send packet from server to single client (server-side).
+---Send packet from server to single client (server-side). Returns false if the channel is unavailable.
 ---@param player entity ServerPlayer who will receive packet
 ---@param channel string packet name
 ---@param data any Lua value
 ---@return boolean success
 function packets.sendToClient(player, channel, data) end
 
----Broadcast packet from server to all players.
+---Broadcast packet from server to all compatible players.
 ---@param channel string packet name
 ---@param data any Lua value
 ---@return boolean success true if at least one player received
@@ -42,7 +42,7 @@ function packets.sendToClient(channel, data) end
 function packets.send_to_client(player, channel, data) end
 function packets.s2c(player, channel, data) end
 
----Broadcast to all players (alias for sendToClient without player).
+---Broadcast to all compatible players (alias for sendToClient without player).
 ---@param channel string
 ---@param data any
 ---@return boolean

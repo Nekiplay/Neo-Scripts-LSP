@@ -56,6 +56,11 @@ function server.getPlayer(name_or_uuid) end
 --- @alias ClientScriptEntry string|ClientScriptFile|ClientScriptInline
 --- @alias ClientScriptAsset string|ClientScriptFile
 
+--- Check the current Neo Scripts Lua channel. May be false during join negotiation.
+--- @param player entity|string Player, name or UUID.
+--- @return boolean available False for offline or unsupported clients.
+function server.hasNeoScripts(player) end
+
 --- Queue one request for an online player. A string is one source, an array starts entries in order.
 --- @param player entity|string Player, name or UUID.
 --- @param name string Request name, 1-48 ASCII letters, digits, dots, underscores or hyphens.

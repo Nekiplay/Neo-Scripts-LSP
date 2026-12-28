@@ -53,6 +53,52 @@ function content.registerBlock(id, settings) end
 --- @return string id
 function content.registerStairs(id, settings) end
 
+content.registerStair = content.registerStairs
+
+--- Common package slab with vanilla stone_slab behavior. Keep the slot and kind permanent.
+--- @param id string
+--- @param settings RuntimeBlockSettings
+--- @return string id
+function content.registerSlab(id, settings) end
+
+--- Common package fence with vanilla oak_fence behavior. Keep the slot and kind permanent.
+--- @param id string
+--- @param settings RuntimeBlockSettings
+--- @return string id
+function content.registerFence(id, settings) end
+
+--- Common package door with vanilla oak_door behavior. Keep the slot and kind permanent.
+--- @param id string
+--- @param settings RuntimeBlockSettings
+--- @return string id
+function content.registerDoor(id, settings) end
+
+--- Common package trapdoor with vanilla oak_trapdoor behavior. Keep the slot and kind permanent.
+--- @param id string
+--- @param settings RuntimeBlockSettings
+--- @return string id
+function content.registerTrapdoor(id, settings) end
+content.registerTrapDoor = content.registerTrapdoor
+
+--- Common package container with vanilla barrel behavior. Keep the slot and kind permanent.
+--- @param id string
+--- @param settings RuntimeBlockSettings
+--- @return string id
+function content.registerContainer(id, settings) end
+content.registerChest = content.registerContainer
+content.registerContainerBlock = content.registerContainer
+content.registerBlockWithContainer = content.registerContainer
+content.registerBlockEntity = content.registerContainer
+
+--- Common package workstation with vanilla crafting_table behavior. Keep the slot and kind permanent.
+--- @param id string
+--- @param settings RuntimeBlockSettings
+--- @return string id
+function content.registerWorkstation(id, settings) end
+content.registerWorkbench = content.registerWorkstation
+content.registerCraftingTable = content.registerWorkstation
+content.registerWorkStation = content.registerWorkstation
+
 --- Prepare settings in a common server package.
 --- @overload fun(settings: RuntimeBlockSettings): RuntimeBlockSettings
 --- @param settings? RuntimeItemSettings
