@@ -31,7 +31,7 @@ function twoRenderer.renderShader(source, options) end
 
 --- @class ItemShaderRequest
 --- @field source string|LuaShaderStages Fragment shader or file path.
---- @field condition? fun(stack:item,slot?:integer):boolean Slot is the zero-based menu index for inventory calls.
+--- @field condition? fun(stack:item,slot?:integer):boolean Slot is a menu index, hotbar index (0..8), or offhand (40). Manual draws omit it.
 --- @field textures? table<string,string>
 --- @field params? number[]|{x:number,y:number,z:number,w:number}
 --- @field color? number[]|{r:number,g:number,b:number,a:number}
@@ -39,7 +39,7 @@ function twoRenderer.renderShader(source, options) end
 --- @field margin? number GUI only.
 --- @field under? boolean GUI only.
 
---- Apply a shader to active, nonempty slots of the current container screen.
+--- Apply a shader to active, nonempty container slots or, outside containers, the hotbar and offhand.
 --- @param shader string|LuaShaderStages|ItemShaderRequest
 --- @return boolean success
 --- @return string? error
