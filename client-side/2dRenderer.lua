@@ -101,6 +101,20 @@ function twoRenderer.renderPolygon(options) end
 --- @return boolean
 function twoRenderer.renderItemStack(x, y, itemStack, scale, owner, decorations) end
 
+--- Draw a Minecraft JSON model centered at the given coordinates.
+--- @param x number
+--- @param y number
+--- @param model string|BlockPackModel Model ID, local JSON path or block.getModel() result.
+--- @param textures? table<string,string> Texture slot names mapped to active pack IDs (mypack:block/marble) or local PNG paths.
+--- @param size? number GUI pixels per model unit (default 32).
+--- @param yaw? number Y rotation in degrees.
+--- @param pitch? number X rotation in degrees.
+--- @param roll? number Z rotation in degrees.
+--- @param shader? string|LuaShaderStages|HudShaderRequest Optional mask shader.
+--- @return boolean? success
+--- @return string? error
+function twoRenderer.renderModel(x, y, model, textures, size, yaw, pitch, roll, shader) end
+
 --- @param x number
 --- @param y number
 --- @param radius number
