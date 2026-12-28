@@ -215,9 +215,11 @@ function worldRenderer.renderItemStack(x, y, z, item, scale, spinDegreesPerSecon
 --- @param yaw? number Rotation around the Y axis in degrees.
 --- @param pitch? number Rotation around the X axis in degrees.
 --- @param roll? number Rotation around the Z axis in degrees.
---- @overload fun(pos: vector3d, text: string, scale?: number, red?: number, green?: number, blue?: number, throughWalls?: boolean, yaw?: number, pitch?: number, roll?: number): boolean?
+--- @overload fun(pos: vector3d, text: string, scale?: number, red?: number, green?: number, blue?: number, throughWalls?: boolean, yaw?: number, pitch?: number, roll?: number, shader?: string|LuaShaderStages|TextShaderRequest): boolean?, string?
+--- @param shader? string|LuaShaderStages|TextShaderRequest
 --- @return boolean?
-function worldRenderer.renderText(x, y, z, text, scale, red, green, blue, throughWalls, yaw, pitch, roll) end
+--- @return string? error
+function worldRenderer.renderText(x, y, z, text, scale, red, green, blue, throughWalls, yaw, pitch, roll, shader) end
 
 --- Draws a local image with optional yaw, pitch and roll in degrees.
 --- Omit all three angles to face the camera. Pass 0, 0, 0 to lock the orientation to the world.

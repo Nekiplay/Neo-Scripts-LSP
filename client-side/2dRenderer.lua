@@ -29,6 +29,16 @@ local twoRenderer = {}
 --- @return string? error
 function twoRenderer.renderShader(source, options) end
 
+--- @class TextShaderRequest
+--- @field source string|LuaShaderStages Fragment shader or file path.
+--- @field condition? fun(text:string):boolean False leaves the normal text visible.
+--- @field textures? table<string,string>
+--- @field params? number[]|{x:number,y:number,z:number,w:number}
+--- @field color? number[]|{r:number,g:number,b:number,a:number}
+--- @field radius? number
+--- @field margin? number GUI only.
+--- @field under? boolean GUI only.
+
 --- @class ItemShaderRequest
 --- @field source string|LuaShaderStages Fragment shader or file path.
 --- @field condition? fun(stack:item,slot?:integer):boolean Slot is a menu index, hotbar index (0..8), or offhand (40). Manual draws omit it.
@@ -65,8 +75,10 @@ function twoRenderer.getTextWidth(text) end
 --- @param alpha number 0-255
 --- @param shadow boolean?
 --- @param scale number?
+--- @param shader? string|LuaShaderStages|TextShaderRequest
 --- @return boolean
-function twoRenderer.renderText(x, y, text, red, green, blue, alpha, shadow, scale) end
+--- @return string? error
+function twoRenderer.renderText(x, y, text, red, green, blue, alpha, shadow, scale, shader) end
 
 --- @param path string
 --- @param x number
