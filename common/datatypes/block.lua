@@ -1,6 +1,21 @@
 --- @meta
 
+--- @class BlockPackModel
+--- @field id string Namespaced resource ID, e.g. minecraft:block/stone_stairs_inner
+--- @field json string Original model file before parent inheritance
+--- @field parent? string Direct parent model ID
+--- @field textures table<string, string> Effective texture keys including inherited textures
+--- @field elements? table[] Model elements in local model coordinates
+--- @field x integer X rotation in degrees
+--- @field y integer Y rotation in degrees
+--- @field z integer Z rotation in degrees
+--- @field uvlock boolean
+--- @field group integer Matching multipart part, starting at 1
+--- @field weight integer Relative weight within the group
+
 --- @class block
+--- @field model? BlockPackModel First matching client resource pack model
+--- @field models? BlockPackModel[] All matching parts and weighted alternatives
 --- @field id number Block id
 --- @field name string Block name
 --- @field tranlation_id string Block translation id like "block.minecraft.lever"
@@ -25,3 +40,9 @@
 --- @field is_still boolean? Check if block water logged (only for water and water logged blocks)
 --- @field properties block_properties All block state properties (readable and writable by property name)
 local block = {}
+
+--- @return BlockPackModel? model Unavailable on a dedicated server
+function block.getModel() end
+
+--- @return BlockPackModel[]? models All matching client models
+function block.getModels() end

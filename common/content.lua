@@ -8,6 +8,13 @@ local content = {}
 --- @field model? string Item model ID. Omit when using texture.
 --- @field texture? string PNG or JPEG supplied in the request.
 
+--- @class RuntimeBoxCorners
+--- @field from number[] Minimum {x,y,z}.
+--- @field to number[] Maximum {x,y,z}.
+
+--- @alias RuntimeBox number[]|RuntimeBoxCorners
+--- @alias RuntimeShape RuntimeBox|RuntimeBox[]
+
 --- @class RuntimeBlockSettings
 --- @field slot integer Permanent unique world slot, 0..255.
 --- @field name? string Display name, defaults to the custom ID.
@@ -21,9 +28,13 @@ local content = {}
 --- @field speedFactor? number 0..4, default 1.
 --- @field jumpFactor? number 0..4, default 1.
 --- @field sound? string SoundType field, e.g. stone, glass, wood.
+--- @field facing? 'fixed'|'player'|'look'|'face' North by default. Rotate toward the player, along horizontal look, or outward from the clicked face.
+--- @field stairs? boolean Use vanilla stair placement and corners. Omit facing and shape fields.
 --- @field collision? boolean Default true.
 --- @field noCollision? boolean Inverse of collision. Specify only one.
---- @field shape? number[] Outline and collision box {x1,y1,z1,x2,y2,z2} in 0..16.
+--- @field shape? RuntimeShape Shared outline and collision. One box {x1,y1,z1,x2,y2,z2} or {from=...,to=...}, or up to 16 boxes in 0..16.
+--- @field hitbox? RuntimeShape Targeting outline. Used for both shapes when supplied alone.
+--- @field collisionShape? RuntimeShape Physical collision. Used for both when supplied alone. Disabled by noCollision=true or collision=false.
 
 --- @param settings RuntimeBlockSettings
 --- @return RuntimeBlockSettings
@@ -34,6 +45,13 @@ function content.blockSettings(settings) end
 --- @param settings RuntimeBlockSettings
 --- @return string id
 function content.registerBlock(id, settings) end
+
+--- Common script stairs connect to custom and vanilla stairs. Use texture or a vanilla stair model.
+--- Omit facing, hitbox, shape and collisionShape. Keep the slot and stair type stable.
+--- @param id string
+--- @param settings RuntimeBlockSettings
+--- @return string id
+function content.registerStairs(id, settings) end
 
 --- Prepare settings in a common server package.
 --- @overload fun(settings: RuntimeBlockSettings): RuntimeBlockSettings
