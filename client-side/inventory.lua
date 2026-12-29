@@ -1,7 +1,12 @@
 --- @meta
 
 --- @class inventory
+--- @field hoveredItem item? Stack in the slot under the pointer, or nil for an empty slot or no slot.
 local inventory = {}
+
+---Returns the same stack as hoveredItem, independently of the stack held on the cursor.
+--- @return item?
+function inventory.getHoveredItem() end
 
 --- @return boolean
 function inventory.isSignOpened() end
