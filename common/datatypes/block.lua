@@ -14,6 +14,8 @@
 --- @field weight integer Relative weight within the group
 
 --- @class block
+--- @field texture string? Client PNG resource ID for the particle sprite of this block state.
+--- @field texture_pack string? ID of the active pack supplying this PNG.
 --- @field model? BlockPackModel First matching client resource pack model
 --- @field models? BlockPackModel[] All matching parts and weighted alternatives
 --- @field id number Block id
@@ -40,6 +42,10 @@
 --- @field is_still boolean? Check if block water logged (only for water and water logged blocks)
 --- @field properties block_properties All block state properties (readable and writable by property name)
 local block = {}
+
+--- Resolve the particle sprite of this block state. Works with mod namespaces and resource pack overrides.
+--- @return string? texture Full resource ID such as minecraft:textures/block/stone.png, or nil without a client PNG.
+function block.getTexture() end
 
 --- @return BlockPackModel? model Unavailable on a dedicated server
 function block.getModel() end

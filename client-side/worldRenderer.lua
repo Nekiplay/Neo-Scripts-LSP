@@ -211,6 +211,25 @@ function worldRenderer.renderHologramBlock(x, y, z, id, alpha, shader) end
 --- @return string? error
 function worldRenderer.renderItemStack(x, y, z, item, scale, spinDegreesPerSecond, bob, yaw, pitch, roll, shader) end
 
+--- Draw a JSON model or Minecraft player armor centered at the given coordinates.
+--- Use minecraft:player_armor or minecraft:player_slim_armor for native armor layers.
+--- Their armor and leggings texture slots default to diamond.
+--- @param x number
+--- @param y number
+--- @param z number
+--- @param model string|BlockPackModel|ItemPackModel Model ID, JSON path or block/item model. Generated item layers rotate with extruded edges.
+--- @param textures? table<string,string> Texture slot names mapped to active pack IDs (mypack:block/marble) or local PNG paths.
+--- @param scale? number Blocks per model unit (default 1).
+--- @param yaw? number Y rotation in degrees.
+--- @param pitch? number X rotation in degrees.
+--- @param roll? number Z rotation in degrees.
+--- @param throughWalls? boolean Defaults to false.
+--- @param shader? string|LuaShaderStages|HudShaderRequest Optional mask shader.
+--- @overload fun(pos: vector3d, model: string|BlockPackModel|ItemPackModel, textures?: table<string,string>, scale?: number, yaw?: number, pitch?: number, roll?: number, throughWalls?: boolean, shader?: string|LuaShaderStages|HudShaderRequest): boolean?, string?
+--- @return boolean? success
+--- @return string? error
+function worldRenderer.renderModel(x, y, z, model, textures, scale, yaw, pitch, roll, throughWalls, shader) end
+
 --- Draws text with optional yaw, pitch and roll in degrees.
 --- Omit all three angles to face the camera. Pass 0, 0, 0 to lock the orientation to the world.
 --- @param x number
