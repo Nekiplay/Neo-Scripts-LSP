@@ -1,8 +1,13 @@
 --- @meta
 
 --- @class inventory
+--- @field hoveredSlot integer? Zero-based menu index, including empty slots. Nil when no slot is hovered.
 --- @field hoveredItem item? Stack in the slot under the pointer, or nil for an empty slot or no slot.
 local inventory = {}
+
+---Returns the same menu index as hoveredSlot, including for an empty slot.
+--- @return integer?
+function inventory.getHoveredSlot() end
 
 ---Returns the same stack as hoveredItem, independently of the stack held on the cursor.
 --- @return item?
