@@ -205,7 +205,7 @@ function worldRenderer.renderItemStack(x, y, z, item, scale, spinDegreesPerSecon
 --- @param x number
 --- @param y number
 --- @param z number
---- @param model string|BlockPackModel|ItemPackModel Model ID, local JSON path or block.getModel() / item.getModel() result.
+--- @param model string|BlockPackModel|ItemPackModel Model ID, JSON path or block/item model. Generated item layers rotate with extruded edges.
 --- @param textures? table<string,string> Texture slot names mapped to active pack IDs (mypack:block/marble) or local PNG paths.
 --- @param scale? number Blocks per model unit (default 1).
 --- @param yaw? number Y rotation in degrees.
