@@ -913,6 +913,10 @@ function unregisterMouseButtonEvent(callback) end
 ---| "confusion"
 ---| "saving"
 ---@class HudRenderEvent
+---@field firstPerson boolean
+---@field heldItem item? Copy of the main-hand stack, nil for an empty hand.
+---@field actionBar string? Formatted message while active.
+---@field actionBarTicks integer? Remaining display time in ticks.
 ---@field pinItemName fun(distanceFromBottom?:integer) Keep the held name visible and lift the action bar. Default 70 GUI pixels.
 ---@field renderer twoRenderer Valid only during this callback.
 ---@field hide fun(element: HudElement) Hide for this frame only.
