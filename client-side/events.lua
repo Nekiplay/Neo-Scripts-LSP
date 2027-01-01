@@ -1,6 +1,10 @@
 ---@meta
 
 ---@class ScreenRenderEvent
+---@field renderer twoRenderer Valid only during this callback.
+---@field mouseX integer Scaled GUI coordinates.
+---@field mouseY integer
+---@field isCurrent fun():boolean True while this exact screen is still open.
 ---@field screen string Simple screen class name, e.g. InventoryScreen or ContainerScreen.
 ---@field className string Fully qualified screen class name.
 ---@field title string Plain text screen title, including custom chest names.
@@ -19,6 +23,36 @@ function unregisterScreenRender(callback) end
 onScreenRender = registerScreenRender
 registerScreenRenderCallback = registerScreenRender
 unregisterScreenRenderCallback = unregisterScreenRender
+
+---@class HotbarRenderEvent
+---@field renderer twoRenderer Valid only during this callback.
+---@field selected integer Selected slot from 0 to 8.
+
+---Return false to replace the vanilla item hotbar.
+---@param callback fun(event: HotbarRenderEvent):boolean|table|nil
+---@return boolean
+function registerHotbarRender(callback) end
+---@param callback function
+---@return boolean
+function unregisterHotbarRender(callback) end
+onHotbarRender = registerHotbarRender
+registerHotbarRenderCallback = registerHotbarRender
+unregisterHotbarRenderCallback = unregisterHotbarRender
+
+---@class ScoreboardLineEvent
+---@field index integer Visible sidebar row, starting at 1.
+---@field text string Row label including team prefix and suffix.
+
+---Return replacement text or assign event.text. Scores are unchanged.
+---@param callback fun(event: ScoreboardLineEvent):string|nil
+---@return boolean
+function registerScoreboardLine(callback) end
+---@param callback function
+---@return boolean
+function unregisterScoreboardLine(callback) end
+onScoreboardLine = registerScoreboardLine
+registerScoreboardLineCallback = registerScoreboardLine
+unregisterScoreboardLineCallback = unregisterScoreboardLine
 
 ---@type string
 currentScriptName = nil
@@ -473,7 +507,8 @@ unregisterSignSubmitCallback = unregisterSignUpdate
 --- @field item? item Stack in the clicked slot.
 --- @field carried? item Cursor stack.
 
----Ordinary screens report only slot, button and clickType and ignore the return value. For Lua menus, this runs before transfers. Return false to cancel.
+---Return false to cancel a screen slot action before Minecraft processes it.
+---Ordinary screens report slot, button and clickType. Direct inventory.leftClick/rightClick calls bypass this event.
 --- @param callback fun(event: slotclickevent): boolean?
 --- @return boolean
 function registerSlotClick(callback) end
