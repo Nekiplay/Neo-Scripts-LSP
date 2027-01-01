@@ -935,3 +935,37 @@ function unregisterHudRender(callback) end
 onHudRender = registerHudRender
 registerHudRenderCallback = registerHudRender
 unregisterHudRenderCallback = unregisterHudRender
+
+---@class HudTextPart
+---@field font string Font resource ID or description.
+---@field message string Editable text with the original style.
+---@field privateUse boolean Contains private-use Unicode characters.
+---@field withoutPrivateUse string Text with private-use characters removed.
+
+---@class HudTextEvent
+---@field source "actionbar"|"title"|"subtitle"|"bossbar"|"scoreboard"
+---@field message string Complete unformatted text.
+---@field parts HudTextPart[] Edit individual messages in place to preserve styles.
+
+---Return false to hide the text or a string for a plain replacement.
+---@param callback fun(event: HudTextEvent):boolean|string|nil
+function registerHudText(callback) end
+---@param callback function
+function unregisterHudText(callback) end
+onHudText = registerHudText
+registerHudTextCallback = registerHudText
+unregisterHudTextCallback = unregisterHudText
+
+---@class HudTextureEvent
+---@field id string Full-screen overlay texture ID.
+---@field alpha number
+---@field renderer twoRenderer Only valid during this callback.
+
+---Return false to skip the original overlay.
+---@param callback fun(event: HudTextureEvent):boolean|nil
+function registerHudTexture(callback) end
+---@param callback function
+function unregisterHudTexture(callback) end
+onHudTexture = registerHudTexture
+registerHudTextureCallback = registerHudTexture
+unregisterHudTextureCallback = unregisterHudTexture
