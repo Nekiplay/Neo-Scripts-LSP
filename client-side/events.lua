@@ -1,5 +1,25 @@
 ---@meta
 
+---@class ScreenRenderEvent
+---@field screen string Simple screen class name, e.g. InventoryScreen or ContainerScreen.
+---@field className string Fully qualified screen class name.
+---@field title string Plain text screen title, including custom chest names.
+---@field container boolean True for inventory and container screens.
+---@field inventory boolean True for the player inventory in survival or creative mode.
+---@field chest boolean True for chest menus, including server menus using ChestMenu.
+
+---Runs before drawing a screen each frame. Returning false hides it without blocking input.
+---@param callback fun(event: ScreenRenderEvent): boolean|table|nil
+---@return boolean
+function registerScreenRender(callback) end
+
+---@param callback function
+---@return boolean
+function unregisterScreenRender(callback) end
+onScreenRender = registerScreenRender
+registerScreenRenderCallback = registerScreenRender
+unregisterScreenRenderCallback = unregisterScreenRender
+
 ---@type string
 currentScriptName = nil
 
