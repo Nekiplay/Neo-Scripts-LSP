@@ -913,9 +913,10 @@ function unregisterMouseButtonEvent(callback) end
 ---| "confusion"
 ---| "saving"
 ---@class HudTabPlayer
+---@field profileName string Raw profile name for textures.skin().
+---@field showHat boolean Whether the outer head layer is enabled.
 ---@field name string Formatted tab name.
 ---@field latency integer Ping in milliseconds.
----@field drawHead fun(x: integer, y: integer, size?: integer): boolean Draw the skin face and visible hat during the HUD callback.
 
 ---@class HudSidebarRow
 ---@field name string Formatted team and player name.

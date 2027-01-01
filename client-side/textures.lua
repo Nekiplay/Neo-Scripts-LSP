@@ -1,6 +1,13 @@
 --- @meta
 local textures = {}
 
+---@class TextureHandle
+
+---Looks up a live player skin, including players outside render distance.
+---@param target string|LuaEntity Raw profile name or player entity.
+---@return TextureHandle?
+function textures.skin(target) end
+
 --- @class TexturePixels
 --- @field width integer Snapshot width in pixels.
 --- @field height integer Snapshot height in pixels.

@@ -107,6 +107,19 @@ function twoRenderer.renderText(x, y, text, red, green, blue, alpha, shadow, sca
 --- @param shader? DrawShader
 function twoRenderer.renderImage(path, x, y, width, height, u, v, regionWidth, regionHeight, shader) end
 
+---Draw a texture handle with normalized UV corners. Defaults to the whole texture.
+---@param texture TextureHandle
+---@param x integer
+---@param y integer
+---@param width integer
+---@param height integer
+---@param u0? number
+---@param v0? number
+---@param u1? number
+---@param v1? number
+---@return boolean drawn
+function twoRenderer.renderTexture(texture, x, y, width, height, u0, v0, u1, v1) end
+
 --- @param x number @left
 --- @param y number @top
 --- @param width number
