@@ -120,6 +120,15 @@ function twoRenderer.renderImage(path, x, y, width, height, u, v, regionWidth, r
 ---@return boolean drawn
 function twoRenderer.renderTexture(texture, x, y, width, height, u0, v0, u1, v1) end
 
+---Draw a GUI atlas sprite by identifier, such as minecraft:mob_effect/speed.
+---@param id string
+---@param x integer
+---@param y integer
+---@param width integer
+---@param height integer
+---@return boolean submitted
+function twoRenderer.renderSprite(id, x, y, width, height) end
+
 --- @param x number @left
 --- @param y number @top
 --- @param width number

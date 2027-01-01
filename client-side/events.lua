@@ -927,6 +927,7 @@ function unregisterMouseButtonEvent(callback) end
 ---@field rows HudSidebarRow[] Up to 15 visible rows in display order.
 
 ---@class HudRenderEvent
+---@field hideEffect fun(id: string): boolean Hide one vanilla HUD effect icon this frame. Defaults to the minecraft namespace.
 ---@field getTabPlayers fun(): HudTabPlayer[]|nil Ordered list when the player list key is down and no screen is open.
 ---@field getSidebar fun(): HudSidebar|nil Active team sidebar or general sidebar.
 ---@field firstPerson boolean
