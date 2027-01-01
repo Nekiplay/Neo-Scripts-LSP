@@ -35,7 +35,7 @@
 --- @field count number Item count (writable, clamped to 1..max_count)
 --- @field max_count number Item maximum count
 --- @field name string Item name
---- @field display_name string Item formatted name (writable via string, nil removes the custom name)
+--- @field display_name string Formatted hover name without chat brackets (writable via string, nil removes the custom name)
 --- @field is_empty boolean Check if item is empty
 --- @field head_texture string? Return string if item its head and this has texture
 --- @field skyblock_id string? Return string if has Hypixel SkyBlock Id

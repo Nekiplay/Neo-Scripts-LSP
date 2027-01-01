@@ -1,5 +1,27 @@
 ---@meta
 
+---@class KeybindPressEvent
+---@field name string Binding ID, e.g. key.drop.
+---@field key string Localized key or button label.
+---@field mouse boolean
+---@field ctrl boolean
+---@field shift boolean
+---@field alt boolean
+---@field mouseX integer
+---@field mouseY integer
+---@field screen? string Current screen class name.
+
+---Fires once per matching binding on press. Return false to consume the input.
+---@param callback fun(event: KeybindPressEvent):boolean|table|nil
+---@return boolean
+function registerKeybindPress(callback) end
+---@param callback function
+---@return boolean
+function unregisterKeybindPress(callback) end
+onKeybindPress = registerKeybindPress
+registerKeybindPressCallback = registerKeybindPress
+unregisterKeybindPressCallback = unregisterKeybindPress
+
 ---@class ScreenRenderEvent
 ---@field renderer twoRenderer Valid only during this callback.
 ---@field mouseX integer Scaled GUI coordinates.
@@ -856,3 +878,55 @@ function registerMouseButtonEvent(callback) end
 --- @param callback fun(button: number, action: string, mouseX: number, mouseY: number): boolean|nil
 --- @return boolean
 function unregisterMouseButtonEvent(callback) end
+
+---@alias HudElement
+---| "all"
+---| "health"
+---| "hunger"
+---| "armor"
+---| "air"
+---| "mount"
+---| "hotbar"
+---| "xpbar"
+---| "xplevel"
+---| "jumpbar"
+---| "locator"
+---| "scoreboard"
+---| "tab"
+---| "bossbar"
+---| "crosshair"
+---| "effects"
+---| "actionbar"
+---| "title"
+---| "chat"
+---| "itemname"
+---| "spectator"
+---| "debug"
+---| "subtitles"
+---| "camera"
+---| "sleep"
+---| "demo"
+---| "textures"
+---| "spyglass"
+---| "vignette"
+---| "portal"
+---| "confusion"
+---| "saving"
+---@class HudRenderEvent
+---@field renderer twoRenderer Valid only during this callback.
+---@field hide fun(element: HudElement) Hide for this frame only.
+---@field health number
+---@field maxHealth number
+---@field absorption number
+---@field hunger integer
+---@field armor integer
+---@field xp number Progress from 0 to 1.
+---@field level integer
+
+---@param callback fun(event: HudRenderEvent)
+function registerHudRender(callback) end
+---@param callback fun(event: HudRenderEvent)
+function unregisterHudRender(callback) end
+onHudRender = registerHudRender
+registerHudRenderCallback = registerHudRender
+unregisterHudRenderCallback = unregisterHudRender
