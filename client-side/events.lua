@@ -913,6 +913,7 @@ function unregisterMouseButtonEvent(callback) end
 ---| "confusion"
 ---| "saving"
 ---@class HudRenderEvent
+---@field pinItemName fun(distanceFromBottom?:integer) Keep the held name visible and lift the action bar. Default 70 GUI pixels.
 ---@field renderer twoRenderer Valid only during this callback.
 ---@field hide fun(element: HudElement) Hide for this frame only.
 ---@field health number
