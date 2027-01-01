@@ -912,7 +912,22 @@ function unregisterMouseButtonEvent(callback) end
 ---| "portal"
 ---| "confusion"
 ---| "saving"
+---@class HudTabPlayer
+---@field name string Formatted tab name.
+---@field latency integer Ping in milliseconds.
+---@field drawHead fun(x: integer, y: integer, size?: integer): boolean Draw the skin face and visible hat during the HUD callback.
+
+---@class HudSidebarRow
+---@field name string Formatted team and player name.
+---@field score string Formatted score or empty if hidden.
+
+---@class HudSidebar
+---@field title string
+---@field rows HudSidebarRow[] Up to 15 visible rows in display order.
+
 ---@class HudRenderEvent
+---@field getTabPlayers fun(): HudTabPlayer[]|nil Ordered list when the player list key is down and no screen is open.
+---@field getSidebar fun(): HudSidebar|nil Active team sidebar or general sidebar.
 ---@field firstPerson boolean
 ---@field heldItem item? Copy of the main-hand stack, nil for an empty hand.
 ---@field actionBar string? Formatted message while active.
