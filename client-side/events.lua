@@ -986,3 +986,26 @@ function unregisterHudTexture(callback) end
 onHudTexture = registerHudTexture
 registerHudTextureCallback = registerHudTexture
 unregisterHudTextureCallback = unregisterHudTexture
+
+---@class HandRenderEvent
+---@field hand "main"|"off" Logical hand.
+---@field side "left"|"right" Physical arm.
+---@field empty boolean True for the bare arm.
+---@field item item? Copy of the displayed stack, nil for a bare arm.
+---@field using boolean Currently using this hand.
+---@field partialTick number Fraction of a game tick.
+---@field equip number Writable lowering amount, 0 raised to 1 lowered.
+---@field swing number Writable vanilla swing progress. Set to 0 for a custom curve.
+---@field setSwingDuration fun(ticks:number):number Set visual duration for this frame and return progress, 0 when idle.
+---@field translate fun(x:number,y:number,z:number) Right, up, toward the camera.
+---@field rotate fun(pitch:number,yaw:number,roll:number) Local XYZ rotations in degrees.
+---@field scale fun(x:number,y?:number,z?:number) One uniform factor or three nonzero factors.
+
+---Called before the first-person hand and item draw. Return false to skip this hand.
+---@param callback fun(event:HandRenderEvent):boolean|nil
+function registerHandRender(callback) end
+---@param callback function
+function unregisterHandRender(callback) end
+onHandRender = registerHandRender
+registerHandRenderCallback = registerHandRender
+unregisterHandRenderCallback = unregisterHandRender
