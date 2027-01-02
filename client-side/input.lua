@@ -3,6 +3,11 @@
 --- @class input
 local input = {}
 
+---Vanilla attack cooldown for the equipped weapon, 0 to 1 (fully charged).
+---@return number
+function input.getAttackProgress() end
+
+
 ---Active keyboard layout on the Windows or Linux client thread. Unavailable values are nil.
 ---Linux may infer ru/en from key labels when XKB metadata is unavailable.
 ---Wayland checks Fcitx5 and IBus asynchronously. Recognized Chinese engines return "zh" and the engine ID.

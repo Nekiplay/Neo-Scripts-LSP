@@ -107,6 +107,28 @@ function twoRenderer.renderText(x, y, text, red, green, blue, alpha, shadow, sca
 --- @param shader? DrawShader
 function twoRenderer.renderImage(path, x, y, width, height, u, v, regionWidth, regionHeight, shader) end
 
+---Draw a texture handle with normalized UV corners. Defaults to the whole texture.
+---@param texture TextureHandle
+---@param x integer
+---@param y integer
+---@param width integer
+---@param height integer
+---@param u0? number
+---@param v0? number
+---@param u1? number
+---@param v1? number
+---@return boolean drawn
+function twoRenderer.renderTexture(texture, x, y, width, height, u0, v0, u1, v1) end
+
+---Draw a GUI atlas sprite by identifier, such as minecraft:mob_effect/speed.
+---@param id string
+---@param x integer
+---@param y integer
+---@param width integer
+---@param height integer
+---@return boolean submitted
+function twoRenderer.renderSprite(id, x, y, width, height) end
+
 --- @param x number @left
 --- @param y number @top
 --- @param width number
@@ -164,6 +186,34 @@ function twoRenderer.renderItemStack(x, y, itemStack, scale, owner, decorations,
 --- @return boolean? success
 --- @return string? error
 function twoRenderer.renderModel(x, y, model, textures, size, yaw, pitch, roll, shader) end
+
+---@class TooltipLine
+---@field text string Plain text in visual order.
+---@field width integer Width in GUI pixels.
+---@field sourceIndex integer Original line number before wrapping, starting at 1.
+---@field draw fun(x:integer, y:integer, shadow?:boolean):boolean Draw styled glyphs during this callback only.
+
+---@class TooltipLayout
+---@field x integer Requested anchor X.
+---@field y integer Requested anchor Y.
+---@field lines TooltipLine[] Wrapped rows in display order.
+---@field lineHeight integer Recommended vertical spacing.
+
+---@class TooltipStyle
+---@field draw? fun(tooltip:TooltipLayout) Replaces all default drawing. Use the surrounding 2D renderer.
+---@field showItem? boolean Show the default item preview. Defaults to true for stacks.
+---@field background? integer ARGB
+---@field border? integer ARGB
+---@field accent? integer ARGB
+---@field maxWidth? integer Maximum text width in GUI pixels.
+
+---Draw a styled item tooltip or custom lines near the pointer.
+---@param x integer
+---@param y integer
+---@param content item|string[]
+---@param style? TooltipStyle
+---@return boolean drawn
+function twoRenderer.renderTooltip(x, y, content, style) end
 
 --- @param x number
 --- @param y number

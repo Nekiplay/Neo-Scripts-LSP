@@ -1,6 +1,32 @@
 ---@meta
 
+---@class KeybindPressEvent
+---@field name string Binding ID, e.g. key.drop.
+---@field key string Localized key or button label.
+---@field mouse boolean
+---@field ctrl boolean
+---@field shift boolean
+---@field alt boolean
+---@field mouseX integer
+---@field mouseY integer
+---@field screen? string Current screen class name.
+
+---Fires once per matching binding on press. Return false to consume the input.
+---@param callback fun(event: KeybindPressEvent):boolean|table|nil
+---@return boolean
+function registerKeybindPress(callback) end
+---@param callback function
+---@return boolean
+function unregisterKeybindPress(callback) end
+onKeybindPress = registerKeybindPress
+registerKeybindPressCallback = registerKeybindPress
+unregisterKeybindPressCallback = unregisterKeybindPress
+
 ---@class ScreenRenderEvent
+---@field renderer twoRenderer Valid only during this callback.
+---@field mouseX integer Scaled GUI coordinates.
+---@field mouseY integer
+---@field isCurrent fun():boolean True while this exact screen is still open.
 ---@field screen string Simple screen class name, e.g. InventoryScreen or ContainerScreen.
 ---@field className string Fully qualified screen class name.
 ---@field title string Plain text screen title, including custom chest names.
@@ -19,6 +45,36 @@ function unregisterScreenRender(callback) end
 onScreenRender = registerScreenRender
 registerScreenRenderCallback = registerScreenRender
 unregisterScreenRenderCallback = unregisterScreenRender
+
+---@class HotbarRenderEvent
+---@field renderer twoRenderer Valid only during this callback.
+---@field selected integer Selected slot from 0 to 8.
+
+---Return false to replace the vanilla item hotbar.
+---@param callback fun(event: HotbarRenderEvent):boolean|table|nil
+---@return boolean
+function registerHotbarRender(callback) end
+---@param callback function
+---@return boolean
+function unregisterHotbarRender(callback) end
+onHotbarRender = registerHotbarRender
+registerHotbarRenderCallback = registerHotbarRender
+unregisterHotbarRenderCallback = unregisterHotbarRender
+
+---@class ScoreboardLineEvent
+---@field index integer Visible sidebar row, starting at 1.
+---@field text string Row label including team prefix and suffix.
+
+---Return replacement text or assign event.text. Scores are unchanged.
+---@param callback fun(event: ScoreboardLineEvent):string|nil
+---@return boolean
+function registerScoreboardLine(callback) end
+---@param callback function
+---@return boolean
+function unregisterScoreboardLine(callback) end
+onScoreboardLine = registerScoreboardLine
+registerScoreboardLineCallback = registerScoreboardLine
+unregisterScoreboardLineCallback = unregisterScoreboardLine
 
 ---@type string
 currentScriptName = nil
@@ -473,7 +529,8 @@ unregisterSignSubmitCallback = unregisterSignUpdate
 --- @field item? item Stack in the clicked slot.
 --- @field carried? item Cursor stack.
 
----Ordinary screens report only slot, button and clickType and ignore the return value. For Lua menus, this runs before transfers. Return false to cancel.
+---Return false to cancel a screen slot action before Minecraft processes it.
+---Ordinary screens report slot, button and clickType. Direct inventory.leftClick/rightClick calls bypass this event.
 --- @param callback fun(event: slotclickevent): boolean?
 --- @return boolean
 function registerSlotClick(callback) end
@@ -821,3 +878,134 @@ function registerMouseButtonEvent(callback) end
 --- @param callback fun(button: number, action: string, mouseX: number, mouseY: number): boolean|nil
 --- @return boolean
 function unregisterMouseButtonEvent(callback) end
+
+---@alias HudElement
+---| "all"
+---| "health"
+---| "hunger"
+---| "armor"
+---| "air"
+---| "mount"
+---| "hotbar"
+---| "xpbar"
+---| "xplevel"
+---| "jumpbar"
+---| "locator"
+---| "scoreboard"
+---| "tab"
+---| "bossbar"
+---| "crosshair"
+---| "effects"
+---| "actionbar"
+---| "title"
+---| "chat"
+---| "itemname"
+---| "spectator"
+---| "debug"
+---| "subtitles"
+---| "camera"
+---| "sleep"
+---| "demo"
+---| "textures"
+---| "spyglass"
+---| "vignette"
+---| "portal"
+---| "confusion"
+---| "saving"
+---@class HudTabPlayer
+---@field profileName string Raw profile name for textures.skin().
+---@field showHat boolean Whether the outer head layer is enabled.
+---@field name string Formatted tab name.
+---@field latency integer Ping in milliseconds.
+
+---@class HudSidebarRow
+---@field name string Formatted team and player name.
+---@field score string Formatted score or empty if hidden.
+
+---@class HudSidebar
+---@field title string
+---@field rows HudSidebarRow[] Up to 15 visible rows in display order.
+
+---@class HudRenderEvent
+---@field hideEffect fun(id: string): boolean Hide one vanilla HUD effect icon this frame. Defaults to the minecraft namespace.
+---@field getTabPlayers fun(): HudTabPlayer[]|nil Ordered list when the player list key is down and no screen is open.
+---@field getSidebar fun(): HudSidebar|nil Active team sidebar or general sidebar.
+---@field firstPerson boolean
+---@field heldItem item? Copy of the main-hand stack, nil for an empty hand.
+---@field actionBar string? Formatted message while active.
+---@field actionBarTicks integer? Remaining display time in ticks.
+---@field pinItemName fun(distanceFromBottom?:integer) Keep the held name visible and lift the action bar. Default 70 GUI pixels.
+---@field renderer twoRenderer Valid only during this callback.
+---@field hide fun(element: HudElement) Hide for this frame only.
+---@field health number
+---@field maxHealth number
+---@field absorption number
+---@field hunger integer
+---@field armor integer
+---@field xp number Progress from 0 to 1.
+---@field level integer
+
+---@param callback fun(event: HudRenderEvent)
+function registerHudRender(callback) end
+---@param callback fun(event: HudRenderEvent)
+function unregisterHudRender(callback) end
+onHudRender = registerHudRender
+registerHudRenderCallback = registerHudRender
+unregisterHudRenderCallback = unregisterHudRender
+
+---@class HudTextPart
+---@field font string Font resource ID or description.
+---@field message string Editable text with the original style.
+---@field privateUse boolean Contains private-use Unicode characters.
+---@field withoutPrivateUse string Text with private-use characters removed.
+
+---@class HudTextEvent
+---@field source "actionbar"|"title"|"subtitle"|"bossbar"|"scoreboard"
+---@field message string Complete unformatted text.
+---@field parts HudTextPart[] Edit individual messages in place to preserve styles.
+
+---Return false to hide the text or a string for a plain replacement.
+---@param callback fun(event: HudTextEvent):boolean|string|nil
+function registerHudText(callback) end
+---@param callback function
+function unregisterHudText(callback) end
+onHudText = registerHudText
+registerHudTextCallback = registerHudText
+unregisterHudTextCallback = unregisterHudText
+
+---@class HudTextureEvent
+---@field id string Full-screen overlay texture ID.
+---@field alpha number
+---@field renderer twoRenderer Only valid during this callback.
+
+---Return false to skip the original overlay.
+---@param callback fun(event: HudTextureEvent):boolean|nil
+function registerHudTexture(callback) end
+---@param callback function
+function unregisterHudTexture(callback) end
+onHudTexture = registerHudTexture
+registerHudTextureCallback = registerHudTexture
+unregisterHudTextureCallback = unregisterHudTexture
+
+---@class HandRenderEvent
+---@field hand "main"|"off" Logical hand.
+---@field side "left"|"right" Physical arm.
+---@field empty boolean True for the bare arm.
+---@field item item? Copy of the displayed stack, nil for a bare arm.
+---@field using boolean Currently using this hand.
+---@field partialTick number Fraction of a game tick.
+---@field equip number Writable lowering amount, 0 raised to 1 lowered.
+---@field swing number Writable vanilla swing progress. Set to 0 for a custom curve.
+---@field setSwingDuration fun(ticks:number):number Set visual duration for this frame and return progress, 0 when idle.
+---@field translate fun(x:number,y:number,z:number) Right, up, toward the camera.
+---@field rotate fun(pitch:number,yaw:number,roll:number) Local XYZ rotations in degrees.
+---@field scale fun(x:number,y?:number,z?:number) One uniform factor or three nonzero factors.
+
+---Called before the first-person hand and item draw. Return false to skip this hand.
+---@param callback fun(event:HandRenderEvent):boolean|nil
+function registerHandRender(callback) end
+---@param callback function
+function unregisterHandRender(callback) end
+onHandRender = registerHandRender
+registerHandRenderCallback = registerHandRender
+unregisterHandRenderCallback = unregisterHandRender

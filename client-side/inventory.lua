@@ -13,6 +13,17 @@ function inventory.getHoveredSlot() end
 --- @return item?
 function inventory.getHoveredItem() end
 
+---Whether the open menu slot accepts more items from the cursor.
+---@param slot integer Zero-based menu index.
+---@return boolean
+function inventory.canDistribute(slot) end
+
+---Send a quick craft gesture to the open menu. Excludes creative and local Lua menus.
+---@param slots integer[] Unique destinations in visit order, using zero-based menu indices.
+---@param button? integer 0 for even shares, 1 for one per slot.
+---@return boolean sent
+function inventory.distribute(slots, button) end
+
 --- @return boolean
 function inventory.isSignOpened() end
 
@@ -87,7 +98,13 @@ function inventory.shiftRightClick(slot) end
 --- @return boolean status
 function inventory.middleClick(slot) end
 
---- @param slot number
+---Drop one item from a menu slot.
+--- @param slot integer
+--- @return boolean status
+function inventory.drop(slot) end
+
+---Drop the stack from a menu slot.
+--- @param slot integer
 --- @return boolean status
 function inventory.dropAll(slot) end
 

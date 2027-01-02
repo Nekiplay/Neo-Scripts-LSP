@@ -17,6 +17,15 @@
 --- @field fishHook entity? The nature of a fish taking the bait when the line is cast
 local player = {}
 
+---Remaining air in ticks, clamped to zero while drowning.
+---@return integer
+function player.getOxygen() end
+
+---Air capacity in ticks. Returns zero outside a world.
+---@return integer
+function player.getMaxOxygen() end
+
+
 ---Get ScoreBoard lines
 --- @return string[]
 function player.getScoreBoardLines() end

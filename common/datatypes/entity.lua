@@ -1,6 +1,11 @@
 --- @meta
 
 --- @class effect
+--- @field name string Localized display name.
+--- @field category "BENEFICIAL"|"HARMFUL"|"NEUTRAL"
+--- @field showIcon boolean Whether the effect requests a HUD icon.
+--- @field infinite boolean
+--- @field ambient boolean
 --- @field type string
 --- @field duration number
 --- @field amplifier number
