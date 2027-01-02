@@ -24,6 +24,12 @@ function inventory.canDistribute(slot) end
 ---@return boolean sent
 function inventory.distribute(slots, button) end
 
+---Swap a menu slot with a hotbar slot while the cursor is empty.
+---@param slot integer Zero-based menu slot.
+---@param index integer Zero-based hotbar index (0–8).
+---@return boolean sent
+function inventory.swapHotbar(slot, index) end
+
 --- @return boolean
 function inventory.isSignOpened() end
 
